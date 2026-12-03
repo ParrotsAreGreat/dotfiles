@@ -1,0 +1,89 @@
+/* Waybar style: Ink & Sakura (plum base) */
+@define-color base     #1d1416;
+@define-color surface  #2a1d20;
+@define-color overlay  #3b2a2e;
+@define-color muted    #7d6a6e;
+@define-color dim      #c4b0a8;
+@define-color paper    #f3e4dc;
+@define-color crimson  #b8474d;
+@define-color sakura   #e8a9a5;
+@define-color gold     #d4a45e;
+@define-color indigo   #6a86b0;
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @paper;
+}
+
+/* Every module is a little rounded "pill" */
+#custom-griffin,
+#workspaces,
+#clock,
+#mpris,
+#tray,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#custom-notification {
+  background: alpha(@base, 0.85);
+  border: 1px solid @overlay;
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+#custom-griffin {
+  color: @gold;
+  font-size: 16px;
+  padding: 0 14px;
+}
+
+#workspaces { padding: 0 4px; }
+
+#workspaces button {
+  color: @muted;
+  padding: 0 8px;
+  margin: 3px 1px;
+  border-radius: 7px;
+  background: transparent;
+}
+
+#workspaces button:hover {
+  background: @overlay;
+  color: @sakura;
+  box-shadow: none;
+}
+
+#workspaces button.active {
+  background: @crimson;
+  color: @paper;
+}
+
+#workspaces button.urgent {
+  color: @gold;
+}
+
+#clock { color: @gold; }
+#pulseaudio { color: @sakura; }
+#pulseaudio.muted { color: @muted; }
+#network { color: @indigo; }
+#cpu, #memory { color: @dim; }
+#custom-notification { color: @gold; }
+
+tooltip {
+  background: @base;
+  border: 1px solid @crimson;
+  border-radius: 8px;
+}
+tooltip label { color: @paper; }
+
+#mpris { color: @sakura; }
+#mpris.paused { color: @muted; }
