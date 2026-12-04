@@ -1,0 +1,15 @@
+$base: #1d1416; $surface: #2a1d20; $raised: #3b2a2e;
+$crimson: #b8474d; $sakura: #e8a9a5; $gold: #d4a45e; $text: #f0e6e0;
+
+* { all: unset; font-family: monospace; font-size: 12px; color: $text; }
+.panel { background-color: $base; border: 2px solid $crimson; padding: 14px; }
+.core  { border: 1px solid $raised; padding: 6px; }
+.card  { border: 1px solid $crimson; padding: 8px; }
+.tag   { color: $sakura; font-size: 11px; }
+.big   { font-size: 16px; font-weight: bold; }
+.num   { color: $gold; min-width: 28px; }
+.meter trough   { background-color: $surface; border: 1px solid $raised; min-height: 14px; }
+.meter progress { background-color: $sakura; min-height: 14px; }
+
+.cava { color: $sakura; font-size: 28px; }
+.rain { padding: 4px; }
