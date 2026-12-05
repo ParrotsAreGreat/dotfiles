@@ -19,12 +19,12 @@
   (box :class "panel" :orientation "v" :space-evenly false :spacing 14
         (box :class "core" :height 120
       (label :class "cava" :valign "end" :text cava))
-    (box :orientation "h" :spacing 10
-      (stat :title "CPU TEMP" :value "+70.9°C")
-      (stat :title "GPU TEMP" :value "+61°C"))
     (meter :label "CPU LOAD" :value 12)
     (meter :label "RAM USAGE" :value 34)
     (meter :label "STORAGE" :value 10)
+        (box :orientation "h" :spacing 10
+      (stat :title "CPU TEMP" :value "+70.9°C")
+      (stat :title "GPU TEMP" :value "+61°C"))
     (box :class "card" :orientation "v" :space-evenly false
       (label :class "tag" :halign "start" :text "[ COOLING ]")
       (label :halign "start" :text "> CPU fan:  2300 RPM")
@@ -45,7 +45,7 @@
 (defwindow reactor-side
   :monitor 0
   :geometry (geometry :x "12px" :y "0px" :width "360px"
-                      :height "60%" :anchor "right center")
+                      :height "95%" :anchor "right center")
   :stacking "bottom"
   :exclusive true
   :namespace "reactor-side"

@@ -2,7 +2,7 @@
 # Matrix rain for the eww panel. Prints one JSON list of lines per frame.
 import json, random, time
 
-COLS, ROWS = 44, 12
+COLS, ROWS = 44, 40
 CHARS = "0123456789ABCDEFZ#$%*+=?:"
 HEAD = "#f0e6e0"   # bright tip of each drop
 TAIL = "#e8a9a5"   # sakura trail
