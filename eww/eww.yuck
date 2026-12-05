@@ -1,5 +1,7 @@
-(deflisten cava :initial ""
-  "cava -p ~/.config/eww/cava.conf | sed -u 's/;//g;s/0/▁/g;s/1/▂/g;s/2/▃/g;s/3/▄/g;s/4/▅/g;s/5/▆/g;s/6/▇/g;s/7/█/g'")
+(deflisten cava :initial "[]" "~/.config/eww/scripts/cava.sh")
+
+(deflisten reactor :initial '{"cpu":0,"gpu":0}'
+  "~/dotfiles/sakura-reactor/target/release/sakura-reactor")
 
 (deflisten rain :initial "[]" "~/.config/eww/scripts/matrix.py")
 
@@ -17,14 +19,16 @@
 
 (defwidget reactor []
   (box :class "panel" :orientation "v" :space-evenly false :spacing 14
-        (box :class "core" :height 120
-      (label :class "cava" :valign "end" :text cava))
-    (meter :label "CPU LOAD" :value 12)
-    (meter :label "RAM USAGE" :value 34)
-    (meter :label "STORAGE" :value 10)
+    (box :class "core" :height 120 :spacing 3
+      (for h in cava
+        (progress :class "cbar" :orientation "v" :flipped true
+                  :value h :hexpand true :vexpand true)))
+    (meter :label "CPU LOAD"  :value {round(EWW_CPU.avg, 0)})
+    (meter :label "RAM USAGE" :value {round(EWW_RAM.used_mem_perc, 0)})
+    (meter :label "STORAGE"   :value {round(EWW_DISK["/"].used_perc, 0)})
         (box :orientation "h" :spacing 10
-      (stat :title "CPU TEMP" :value "+70.9°C")
-      (stat :title "GPU TEMP" :value "+61°C"))
+      (stat :title "CPU TEMP" :value "+${round(reactor.cpu, 1)}°C")
+      (stat :title "GPU TEMP" :value "+${round(reactor.gpu, 1)}°C"))
     (box :class "card" :orientation "v" :space-evenly false
       (label :class "tag" :halign "start" :text "[ COOLING ]")
       (label :halign "start" :text "> CPU fan:  2300 RPM")
