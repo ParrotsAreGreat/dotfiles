@@ -11,5 +11,6 @@ $crimson: #b8474d; $sakura: #e8a9a5; $gold: #d4a45e; $text: #f0e6e0;
 .meter trough   { background-color: $surface; border: 1px solid $raised; min-height: 14px; }
 .meter progress { background-color: $sakura; min-height: 14px; }
 
-.cava { color: $sakura; font-size: 28px; }
+.cbar trough   { background-color: transparent; min-width: 6px; }
+.cbar progress { background-color: $sakura; min-width: 6px; }
 .rain { padding: 4px; }
