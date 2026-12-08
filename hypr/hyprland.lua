@@ -23,14 +23,14 @@
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
-    output   = "DP-3",
+    output   = "desc:Samsung Electric Company Odyssey G40B HNMX406578",
     mode     = "1920x1080@240",
     position = "0x0",
     scale    = 1,
 })
 
 hl.monitor({
-    output   = "HDMI-A-1",
+    output   = "desc:Hewlett Packard HP Z24n CN47200DGK",
     mode     = "1920x1200@60",
     position = "1920x0",
     scale    = 1,
@@ -70,6 +70,7 @@ hl.exec_cmd("swww-daemon")
 hl.exec_cmd("sleep 1 && swww img ~/Pictures/sakura-4x.png")
 hl.exec_cmd("kitty --class kitty-drop")
 hl.exec_cmd("hyprctl setcursor catppuccin-mocha-red-cursors 24")
+hl.exec_cmd("eww open reactor-side")
 end)
 
 
@@ -81,6 +82,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
 
 
 -----------------------
@@ -254,10 +256,10 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "no",
+        kb_layout     = "no",
+        kb_options = "compose:rctrl",
         kb_variant = "",
         kb_model   = "",
-        kb_options = "",
         kb_rules   = "",
 
         follow_mouse = 1,
@@ -424,10 +426,10 @@ hl.window_rule({
 
 -- 1-5 on the Odyssey, 6-10 on the HP
 for i = 1, 5 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = "DP-3", persistent = true })
+    hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Samsung Electric Company Odyssey G40B HNMX406578", persistent = true })
     end
     for i = 6, 10 do
-        hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-1", persistent = true })
+        hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Hewlett Packard HP Z24n CN47200DGK", persistent = true })
         end
 
         -- Apps open on their own workspace
