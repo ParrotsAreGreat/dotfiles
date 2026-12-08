@@ -1,0 +1,165 @@
+/*
+  Ink & Sakura (plum base) for Vesktop / Vencord
+  A testing ground for the rice palette before Hyprland.
+  Paste into: Settings > Vencord > Themes > Edit QuickCSS (replace the burgundy one)
+  For transparency: keep window transparency on in Vesktop settings, then restart Vesktop.
+  Tweak the --is-alpha values: lower = more see-through.
+  v2: no gold, pinker text, more transparent.
+*/
+
+:root {
+  /* Palette: base (R, G, B so alpha can be applied) */
+  --is-base: 29, 20, 22;        /* plum ink  #1d1416 */
+  --is-surface: 42, 29, 32;     /* surface   #2a1d20 */
+  --is-raised: 59, 42, 46;      /* overlay   #3b2a2e */
+
+  /* Accents */
+  --is-crimson: #b8474d;        /* active / focus / buttons */
+  --is-crimson-hover: #c95c62;
+  --is-sakura: #e8a9a5;         /* links, highlights */
+  --is-rose: #d9707a;           /* headers, mentions, unread (was gold) */
+  --is-indigo: #6a86b0;         /* info */
+
+  /* Text */
+  --is-text: #f7e6e8;           /* pink-tinted paper */
+  --is-text-muted: #d6b4ba;     /* dusty pink */
+  --is-text-faint: #94737a;     /* muted rose */
+
+  /* Transparency (0 = invisible, 1 = solid) */
+  --is-alpha-main: 0.30;
+  --is-alpha-side: 0.40;
+  --is-alpha-float: 0.92;
+}
+
+/* ---------- Colours (old + new Discord variable names) ---------- */
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.visual-refresh.theme-dark,
+.visual-refresh.theme-darker,
+.visual-refresh.theme-midnight {
+  /* Backgrounds - classic names */
+  --background-primary: rgba(var(--is-base), var(--is-alpha-main));
+  --background-secondary: rgba(var(--is-surface), var(--is-alpha-side));
+  --background-secondary-alt: rgba(var(--is-raised), var(--is-alpha-side));
+  --background-tertiary: rgba(var(--is-base), var(--is-alpha-side));
+  --background-floating: rgba(var(--is-surface), var(--is-alpha-float));
+  --background-modifier-hover: rgba(232, 169, 165, 0.08);
+  --background-modifier-active: rgba(232, 169, 165, 0.14);
+  --background-modifier-selected: rgba(184, 71, 77, 0.35);
+  --channeltextarea-background: rgba(var(--is-raised), 0.75);
+  --modal-background: rgba(var(--is-surface), var(--is-alpha-float));
+  --modal-footer-background: rgba(var(--is-base), var(--is-alpha-float));
+
+  /* Backgrounds - newer "visual refresh" names */
+  --background-base-low: rgba(var(--is-surface), var(--is-alpha-side));
+  --background-base-lower: rgba(var(--is-base), var(--is-alpha-main));
+  --background-base-lowest: rgba(var(--is-base), var(--is-alpha-side));
+  --background-surface-high: rgba(var(--is-surface), var(--is-alpha-float));
+  --background-surface-higher: rgba(var(--is-raised), var(--is-alpha-float));
+  --background-surface-highest: rgba(var(--is-raised), var(--is-alpha-float));
+  --bg-base-primary: rgba(var(--is-base), var(--is-alpha-main));
+  --bg-base-secondary: rgba(var(--is-surface), var(--is-alpha-side));
+  --bg-base-tertiary: rgba(var(--is-base), var(--is-alpha-side));
+  --bg-surface-overlay: rgba(var(--is-surface), var(--is-alpha-float));
+  --bg-surface-raised: rgba(var(--is-raised), var(--is-alpha-float));
+  --chat-background-default: rgba(var(--is-raised), 0.75);
+  --input-background: rgba(var(--is-raised), 0.75);
+
+  /* Text */
+  --text-normal: var(--is-text);
+  --text-default: var(--is-text);
+  --text-primary: var(--is-text);
+  --text-secondary: var(--is-text-muted);
+  --text-muted: var(--is-text-faint);
+  --header-primary: var(--is-text);
+  --header-secondary: var(--is-sakura);
+  --text-link: var(--is-sakura);
+  --channels-default: var(--is-text-muted);
+  --interactive-normal: var(--is-text-muted);
+  --interactive-hover: var(--is-text);
+  --interactive-active: var(--is-text);
+
+  /* Accent / brand colour (buttons, toggles) = crimson */
+  --brand-500: var(--is-crimson);
+  --brand-560: var(--is-crimson-hover);
+  --brand-experiment: var(--is-crimson);
+  --brand-experiment-560: var(--is-crimson-hover);
+  --button-filled-brand-background: var(--is-crimson);
+  --button-filled-brand-background-hover: var(--is-crimson-hover);
+  --control-brand-foreground: var(--is-crimson-hover);
+  --info-help-foreground: var(--is-indigo);
+
+  /* Mentions = soft sakura glow */
+  --mention-background: rgba(232, 169, 165, 0.14);
+  --mention-foreground: var(--is-sakura);
+
+  /* Scrollbars */
+  --scrollbar-auto-thumb: rgba(184, 71, 77, 0.55);
+  --scrollbar-thin-thumb: rgba(184, 71, 77, 0.55);
+  --scrollbar-auto-track: transparent;
+}
+
+/* ---------- Let the transparency show through ---------- */
+html,
+body,
+#app-mount,
+[class^="app_"],
+[class^="bg_"],
+[class*=" bg_"] {
+  background: transparent !important;
+}
+
+/* Text selection */
+::selection {
+  background: rgba(232, 169, 165, 0.45);
+  color: var(--is-text);
+}
+
+/* Top title bar */
+[class^="bar_"],
+[class*=" bar_"],
+[class*="titleBar_"],
+[class*="typeWindows_"] {
+  background: rgba(var(--is-surface), var(--is-alpha-side)) !important;
+}
+
+/* Server list on the far left */
+nav[aria-label="Servers sidebar"],
+[class^="guilds_"],
+[class*=" guilds_"] {
+  background: rgba(var(--is-surface), var(--is-alpha-side)) !important;
+}
+
+/* Rose for channel category headers */
+[class*="containerDefault_"] [class*="name_"][class*="overflow_"],
+h2[class*="name_"] {
+  color: var(--is-rose) !important;
+}
+
+/* Unread / notification pills in crimson */
+[class*="numberBadge_"],
+[class*="lowerBadge_"] [class*="badge_"] {
+  background-color: var(--is-crimson) !important;
+  color: var(--is-text) !important;
+}
+
+/* ---------- v3: catch leftover Discord blurple (Add Friend button, active tabs) ---------- */
+:root,
+.theme-dark,
+.visual-refresh.theme-dark,
+.visual-refresh.theme-darker,
+.visual-refresh.theme-midnight {
+  --brand-360: #e8a9a5 !important;
+  --brand-400: #d9707a !important;
+  --brand-430: #c95c62 !important;
+  --brand-460: #c95c62 !important;
+  --brand-500: #b8474d !important;
+  --brand-530: #a63f45 !important;
+  --brand-560: #c95c62 !important;
+  --brand-600: #93373c !important;
+  --button-filled-brand-background: #b8474d !important;
+  --button-filled-brand-background-hover: #c95c62 !important;
+  --button-filled-brand-background-active: #a63f45 !important;
+  --button-filled-brand-text: #f7e6e8 !important;
+}

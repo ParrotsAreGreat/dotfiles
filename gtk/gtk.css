@@ -1,0 +1,14 @@
+@define-color accent_color #e8a9a5;
+@define-color accent_bg_color #b8474d;
+@define-color accent_fg_color #f3e4dc;
+@define-color window_bg_color #1d1416;
+@define-color window_fg_color #f3e4dc;
+@define-color view_bg_color #2a1d20;
+@define-color view_fg_color #f3e4dc;
+@define-color headerbar_bg_color #1d1416;
+@define-color headerbar_fg_color #f3e4dc;
+@define-color sidebar_bg_color #2a1d20;
+@define-color sidebar_fg_color #c4b0a8;
+@define-color card_bg_color #2a1d20;
+@define-color popover_bg_color #2a1d20;
+@define-color dialog_bg_color #2a1d20;

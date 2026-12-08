@@ -1,0 +1,81 @@
+// Waybar config: Ink & Sakura
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 6,
+
+  "modules-left": ["custom/griffin", "hyprland/workspaces"],
+  "modules-center": ["clock", "mpris"],
+  "modules-right": ["tray", "pulseaudio", "network", "cpu", "memory", "custom/notification"],
+
+  "custom/griffin": {
+    "format": "✿",
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "persistent-workspaces": {
+      "DP-3": [1, 2, 3, 4, 5],
+      "HDMI-A-1": [6, 7, 8, 9, 10]
+    }
+  },
+
+  "clock": {
+    "format": "{:%H:%M  ·  %a %d %b}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": { "mode": "month", "weeks-pos": "left" }
+  },
+
+  "mpris": {
+  "format": "{player_icon} {artist} · {title}",
+  "format-paused": "{status_icon} {artist} · {title}",
+  "player-icons": { "default": "󰎆", "spotify": "" },
+  "status-icons": { "paused": "󰏤" },
+  "max-length": 45,
+  "on-click": "playerctl play-pause"
+},
+
+  "tray": { "spacing": 8, "icon-size": 16 },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pavucontrol",
+    "scroll-step": 5
+  },
+
+  "network": {
+    "interval": 2,
+    "format-ethernet": "󰈀 {bandwidthDownBytes} 󰁅 {bandwidthUpBytes} 󰁝",
+    "format-wifi": "󰖩 {bandwidthDownBytes} 󰁅 {bandwidthUpBytes} 󰁝",
+    "format-disconnected": "󰖪",
+    "tooltip-format": "{essid}  {signalStrength}%  {ipaddr}"
+  },
+
+  "cpu": { "format": "󰻠 {usage}%", "interval": 5 },
+  "memory": { "format": "󰍛 {percentage}%", "interval": 5 },
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚",
+      "none": "󰂜",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
+}

@@ -1,0 +1,54 @@
+/* rofi: Ink & Sakura */
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "breeze-dark";
+    display-drun: "✿";
+    display-run: "";
+    display-window: "";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+* {
+    base:    #1d1416e6;
+    surface: #2a1d20;
+    overlay: #3b2a2e;
+    muted:   #7d6a6e;
+    paper:   #f3e4dc;
+    crimson: #b8474d;
+    sakura:  #e8a9a5;
+    gold:    #d4a45e;
+
+    background-color: transparent;
+    text-color: @paper;
+}
+
+window {
+    width: 520px;
+    background-color: @base;
+    border: 2px;
+    border-color: @crimson;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+mainbox { spacing: 12px; children: [ inputbar, listview ]; }
+
+inputbar {
+    background-color: @surface;
+    border-radius: 10px;
+    padding: 10px 14px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+prompt { text-color: @gold; }
+entry { placeholder: "search..."; placeholder-color: @muted; cursor: text; text-color: @paper; }
+
+listview { lines: 8; columns: 1; spacing: 4px; scrollbar: false; fixed-height: false; }
+
+element { padding: 8px 12px; border-radius: 8px; spacing: 12px; }
+element normal.normal, element alternate.normal { background-color: transparent; text-color: @paper; }
+element selected.normal { background-color: @crimson; text-color: @paper; }
+element-icon { size: 22px; background-color: transparent; }
+element-text { background-color: transparent; text-color: inherit; vertical-align: 0.5; }

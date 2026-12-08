@@ -1,0 +1,49 @@
+@define-color base    #1d1416;
+@define-color surface #2a1d20;
+@define-color overlay #3b2a2e;
+@define-color paper   #f3e4dc;
+@define-color dim     #c4b0a8;
+@define-color crimson #b8474d;
+@define-color sakura  #e8a9a5;
+@define-color gold    #d4a45e;
+
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 13px; }
+
+.notification-row { outline: none; background: transparent; }
+
+.notification {
+    background: alpha(@base, 0.92);
+    border: 1px solid @crimson;
+    border-radius: 12px;
+    padding: 6px;
+    margin: 6px;
+}
+.notification-content { color: @paper; }
+.summary { color: @sakura; font-weight: bold; }
+.time { color: @gold; }
+.body { color: @dim; }
+
+.close-button {
+    background: @crimson;
+    color: @paper;
+    border-radius: 8px;
+}
+
+.control-center {
+    background: alpha(@base, 0.92);
+    border: 1px solid @overlay;
+    border-radius: 14px;
+    color: @paper;
+}
+.widget-title { color: @gold; font-size: 15px; }
+.widget-title > button {
+    background: @surface;
+    color: @paper;
+    border-radius: 8px;
+    border: 1px solid @overlay;
+}
+.widget-title > button:hover { background: @crimson; }
+.widget-dnd { color: @sakura; }
+.widget-dnd > switch { background: @surface; border-radius: 10px; }
+.widget-dnd > switch:checked { background: @crimson; }
+.widget-dnd > switch slider { background: @paper; border-radius: 10px; }
