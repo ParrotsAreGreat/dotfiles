@@ -1,0 +1,13 @@
+/* Burgundy theme for Spicetify - extra touches */
+::selection { background: #800020; color: #ffffff; }
+
+/* Rounded, slightly softer panels */
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar {
+  border-radius: 10px;
+}
+
+/* Burgundy progress / volume bars */
+.progress-bar {
+  --fg-color: #a8324a !important;
+  --bg-color: #3a1520 !important;
+}
