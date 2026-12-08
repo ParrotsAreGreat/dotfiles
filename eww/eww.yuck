@@ -1,5 +1,8 @@
 (deflisten cava :initial "[]" "~/.config/eww/scripts/cava.sh")
 
+(deflisten music :initial "nothing playing"
+  "playerctl --follow metadata --format '{{ artist }} · {{ title }}' 2>/dev/null")
+
 (deflisten reactor :initial '{"cpu":0,"gpu":0}'
   "~/dotfiles/sakura-reactor/target/release/sakura-reactor")
 
@@ -23,6 +26,10 @@
       (for h in cava
         (progress :class "cbar" :orientation "v" :flipped true
                   :value h :hexpand true :vexpand true)))
+      (eventbox :onclick "playerctl play-pause" :onrightclick "playerctl next"
+      (box :class "card" :orientation "v" :space-evenly false
+        (label :class "tag" :halign "start" :text "[ NOW PLAYING ]")
+        (label :halign "start" :limit-width 38 :text "♪ ${music}")))
     (meter :label "CPU LOAD"  :value {round(EWW_CPU.avg, 0)})
     (meter :label "RAM USAGE" :value {round(EWW_RAM.used_mem_perc, 0)})
     (meter :label "STORAGE"   :value {round(EWW_DISK["/"].used_perc, 0)})

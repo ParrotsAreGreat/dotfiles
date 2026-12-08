@@ -9,8 +9,8 @@
   "spacing": 6,
 
   "modules-left": ["custom/griffin", "hyprland/workspaces"],
-  "modules-center": ["clock", "mpris"],
-  "modules-right": ["tray", "pulseaudio", "network", "cpu", "memory", "custom/notification"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "pulseaudio", "network", "custom/notification"],
 
   "custom/griffin": {
     "format": "✿",
@@ -19,16 +19,16 @@
   },
 
   "hyprland/workspaces": {
-    "format": "{name}",
-    "on-click": "activate",
-    "persistent-workspaces": {
-      "DP-3": [1, 2, 3, 4, 5],
-      "HDMI-A-1": [6, 7, 8, 9, 10]
-    }
+    "format": "{icon}",
+    "format-icons": {
+      "1": "網", "2": "学", "3": "遊", "4": "飾", "5": "空",
+      "6": "話", "7": "音", "8": "移", "9": "九", "10": "十"
+    },
+    "on-click": "activate"
   },
 
   "clock": {
-    "format": "{:%H:%M  ·  %a %d %b}",
+    "format": "{:%a %d %b  ·  %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": { "mode": "month", "weeks-pos": "left" }
   },
