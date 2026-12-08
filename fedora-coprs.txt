@@ -1,0 +1,3 @@
+copr.fedorainfracloud.org/errornointernet/klassy
+copr.fedorainfracloud.org/jackgreiner/wallpaper-engine-kde-plugin
+copr.fedorainfracloud.org/sdegler/hyprland

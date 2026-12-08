@@ -1,0 +1,4 @@
+andur-cli v0.1.0 (/home/ParrotsAreGreat/andurnsprak/crates/andur-cli):
+    andur
+rustlings v6.5.0:
+    rustlings

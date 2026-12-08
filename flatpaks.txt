@@ -1,0 +1,7 @@
+com.spotify.Client
+com.teamspeak.TeamSpeak
+dev.vencord.Vesktop
+io.gitlab.librewolf-community
+org.gnome.Boxes
+org.prismlauncher.PrismLauncher
+org.vinegarhq.Sober
