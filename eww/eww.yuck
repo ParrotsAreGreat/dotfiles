@@ -1,0 +1,52 @@
+(deflisten cava :initial ""
+  "cava -p ~/.config/eww/cava.conf | sed -u 's/;//g;s/0/▁/g;s/1/▂/g;s/2/▃/g;s/3/▄/g;s/4/▅/g;s/5/▆/g;s/6/▇/g;s/7/█/g'")
+
+(deflisten rain :initial "[]" "~/.config/eww/scripts/matrix.py")
+
+(defwidget stat [title value]
+  (box :class "card" :orientation "v"
+    (label :class "tag" :text "[ ${title} ]")
+    (label :class "big" :text value)))
+
+(defwidget meter [label value]
+  (box :orientation "v" :space-evenly false
+    (label :class "tag" :halign "start" :text "[ ${label} ]")
+    (box :orientation "h" :space-evenly false :spacing 8
+      (progress :class "meter" :value value :hexpand true)
+      (label :class "num" :text value))))
+
+(defwidget reactor []
+  (box :class "panel" :orientation "v" :space-evenly false :spacing 14
+        (box :class "core" :height 120
+      (label :class "cava" :valign "end" :text cava))
+    (box :orientation "h" :spacing 10
+      (stat :title "CPU TEMP" :value "+70.9°C")
+      (stat :title "GPU TEMP" :value "+61°C"))
+    (meter :label "CPU LOAD" :value 12)
+    (meter :label "RAM USAGE" :value 34)
+    (meter :label "STORAGE" :value 10)
+    (box :class "card" :orientation "v" :space-evenly false
+      (label :class "tag" :halign "start" :text "[ COOLING ]")
+      (label :halign "start" :text "> CPU fan:  2300 RPM")
+      (label :halign "start" :text "> GPU fan:  2500 RPM")
+          (box :class "rain" :orientation "v" :space-evenly false :vexpand true :valign "end"
+      (for line in rain
+        (label :markup line :halign "start"))))))
+
+(defwindow reactor
+  :monitor 1
+  :geometry (geometry :x "12px" :y "0px" :width "360px"
+                      :height "60%" :anchor "left center")
+  :stacking "overlay"
+  :exclusive false
+  :namespace "reactor"
+  (reactor))
+
+(defwindow reactor-side
+  :monitor 0
+  :geometry (geometry :x "12px" :y "0px" :width "360px"
+                      :height "60%" :anchor "right center")
+  :stacking "bottom"
+  :exclusive true
+  :namespace "reactor-side"
+  (reactor))
