@@ -66,8 +66,8 @@ hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CU
 hl.exec_cmd("systemctl --user start hyprpolkitagent")
 hl.exec_cmd("waybar")
 hl.exec_cmd("swaync")
-hl.exec_cmd("swww-daemon")
-hl.exec_cmd("sleep 1 && swww img ~/Pictures/munt.png")
+hl.exec_cmd("awww-daemon")
+hl.exec_cmd("sleep 1 && awww img ~/Pictures/munt.png")
 hl.exec_cmd("kitty --class kitty-drop")
 hl.exec_cmd("hyprctl setcursor catppuccin-mocha-red-cursors 24")
 hl.exec_cmd("eww open reactor-side")
@@ -82,7 +82,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
+-- hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
 
 
 -----------------------
