@@ -36,6 +36,12 @@ hl.monitor({
     scale    = 1,
 })
 
+hl.monitor({
+    output   = "desc:Microstep MSI MAG245R 0x00000223",
+    mode     = "preferred",
+    position = "1920x0",
+    scale    = 1,
+})
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -326,6 +332,8 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region --clipboa
 
 -- Clipboard history
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
+-- Emoji picker
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofimoji --action copy"))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -428,9 +436,23 @@ hl.window_rule({
 for i = 1, 5 do
     hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Samsung Electric Company Odyssey G40B HNMX406578", persistent = true })
     end
-    for i = 6, 10 do
-        hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Hewlett Packard HP Z24n CN47200DGK", persistent = true })
-        end
+-- Side monitor: HP at home, MSI at dad's
+local function edid_has(name)
+    local p = io.popen("cat /sys/class/drm/*/edid 2>/dev/null")
+    if not p then return false end
+    local data = p:read("*a") or ""
+    p:close()
+    return data:find(name, 1, true) ~= nil
+end
+
+local side = "desc:Hewlett Packard HP Z24n CN47200DGK"
+if edid_has("MAG245R") then
+    side = "desc:Microstep MSI MAG245R 0x00000223"
+end
+
+for i = 6, 10 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = side, persistent = true })
+end
 
         -- Apps open on their own workspace
         hl.window_rule({
