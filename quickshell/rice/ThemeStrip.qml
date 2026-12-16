@@ -1,6 +1,7 @@
 // Theme selector: a strip of big theme names that slides sideways.
 // Each name is drawn in that theme's own title font and colours, so you can
-// tell them apart without previews. Left/Right (or scroll) to move,
+// tell them apart. Behind the strip, the screen previews the wallpaper the
+// middle theme would show (nothing is applied until Enter). Left/Right (or scroll) to move,
 // Enter or click to switch, Esc to close.
 import QtQuick
 
@@ -29,6 +30,33 @@ FocusScope {
     // The band behind the names takes the colours of the theme in the middle.
     readonly property var centre: themes[list.currentIndex] ?? null
     readonly property var pal: centre && centre.palette ? centre.palette : ({})
+
+    // Wallpaper preview, cross-faded between two images so it never flashes black.
+    property bool useA: true
+    onCentreChanged: {
+        const src = centre && centre.wallpaper ? "file://" + centre.wallpaper : ""
+        if ((useA ? previewA : previewB).source == src) return
+        ;(useA ? previewB : previewA).source = src
+        useA = !useA
+    }
+    Image {
+        id: previewA
+        anchors.fill: parent
+        fillMode: Image.PreserveAspectCrop
+        sourceSize.width: width
+        asynchronous: true
+        opacity: strip.useA && status === Image.Ready ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 300 } }
+    }
+    Image {
+        id: previewB
+        anchors.fill: parent
+        fillMode: Image.PreserveAspectCrop
+        sourceSize.width: width
+        asynchronous: true
+        opacity: !strip.useA && status === Image.Ready ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 300 } }
+    }
 
     Rectangle {
         id: band
