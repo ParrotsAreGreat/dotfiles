@@ -1,0 +1,41 @@
+/* Firefox's own pages (new tab, about: pages). Colours come from rice.css. */
+@import "rice.css";
+
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  body, .outer-wrapper {
+    background-color: var(--rice-bg) !important;
+    color: var(--rice-text) !important;
+  }
+  .search-wrapper .search-handoff-button,
+  .search-wrapper input {
+    background-color: var(--rice-surface) !important;
+    border: 1px solid var(--rice-raised) !important;
+    color: var(--rice-text) !important;
+  }
+  .top-site-outer .tile {
+    background-color: var(--rice-surface) !important;
+  }
+  .top-site-outer .title {
+    color: var(--rice-dim) !important;
+  }
+}
+
+/* Settings and other about: pages. */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: var(--rice-bg) !important;
+    --in-content-page-color: var(--rice-text) !important;
+    --in-content-box-background: var(--rice-surface) !important;
+    --in-content-box-border-color: var(--rice-raised) !important;
+    --in-content-primary-button-background: var(--rice-accent) !important;
+    --in-content-primary-button-background-hover: var(--rice-error) !important;
+    --in-content-accent-color: var(--rice-accent) !important;
+    --link-color: var(--rice-highlight) !important;
+    --color-accent-primary: var(--rice-accent) !important;
+  }
+}
+
+/* Blank page shown while a site loads: no white flash. */
+@-moz-document url("about:blank") {
+  html { background-color: var(--rice-bg) !important; }
+}

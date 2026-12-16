@@ -1,0 +1,53 @@
+/* Firefox window (tabs, toolbars, menus). Colours come from rice.css,
+   which `rice apply` writes next to this file. Restart Firefox to see a switch.
+   Needs about:config: toolkit.legacyUserProfileCustomizations.stylesheets = true */
+@import "rice.css";
+
+:root {
+  --toolbar-bgcolor: var(--rice-surface) !important;
+  --toolbar-color: var(--rice-text) !important;
+  --toolbox-bgcolor: var(--rice-bg) !important;
+  --toolbox-bgcolor-inactive: var(--rice-bg) !important;
+  --toolbox-textcolor: var(--rice-dim) !important;
+  --toolbox-textcolor-inactive: var(--rice-muted) !important;
+  --lwt-accent-color: var(--rice-bg) !important;
+  --lwt-text-color: var(--rice-text) !important;
+  --tab-selected-bgcolor: var(--rice-raised) !important;
+  --tab-selected-textcolor: var(--rice-text) !important;
+  --tab-hover-background-color: rgba(var(--rice-accent-rgb), 0.15) !important;
+  --toolbar-field-background-color: var(--rice-bg) !important;
+  --toolbar-field-focus-background-color: var(--rice-bg) !important;
+  --toolbar-field-color: var(--rice-text) !important;
+  --toolbar-field-focus-color: var(--rice-text) !important;
+  --toolbar-field-focus-border-color: var(--rice-accent) !important;
+  --toolbarbutton-icon-fill: var(--rice-highlight) !important;
+  --toolbarbutton-hover-background: rgba(var(--rice-accent-rgb), 0.2) !important;
+  --toolbarbutton-active-background: rgba(var(--rice-accent-rgb), 0.35) !important;
+  --focus-outline-color: var(--rice-accent) !important;
+  --chrome-content-separator-color: var(--rice-raised) !important;
+  --urlbarView-highlight-background: rgba(var(--rice-accent-rgb), 0.35) !important;
+  --urlbarView-highlight-color: var(--rice-text) !important;
+  --arrowpanel-background: var(--rice-surface) !important;
+  --arrowpanel-color: var(--rice-text) !important;
+  --arrowpanel-border-color: var(--rice-raised) !important;
+  --panel-separator-color: var(--rice-raised) !important;
+  --sidebar-background-color: var(--rice-bg) !important;
+  --sidebar-text-color: var(--rice-text) !important;
+  --sidebar-border-color: var(--rice-raised) !important;
+  --link-color: var(--rice-highlight) !important;
+  --button-primary-bgcolor: var(--rice-accent) !important;
+  --button-primary-hover-bgcolor: var(--rice-error) !important;
+  --color-accent-primary: var(--rice-accent) !important;
+}
+
+/* A thin accent line on the active tab. */
+.tab-background[selected] {
+  border-top: 2px solid var(--rice-accent) !important;
+}
+
+/* Right-click menus and dropdowns. */
+menupopup, panel {
+  --panel-background: var(--rice-surface) !important;
+  --panel-color: var(--rice-text) !important;
+  --panel-border-color: var(--rice-raised) !important;
+}
