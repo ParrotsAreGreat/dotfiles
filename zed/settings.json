@@ -22,6 +22,6 @@
   "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "Ink & Sakura",
+    "dark": "Rice",  // written by `rice apply` (rice/templates/zed-theme.json)
   },
 }
