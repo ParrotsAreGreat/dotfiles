@@ -33,6 +33,11 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
   swaync and rofi import the generated files. Hyprland itself falls back to
   built-in defaults if `rice.lua` is missing.
 
+## Apps that need a one-time step
+
+- **Zed**: `zed/settings.json` uses the theme called "Rice", which is `~/.config/zed/themes/rice.json`.
+- **Vesktop**: turn on `rice.css` once in Settings > Themes (and empty QuickCSS so the old theme doesn't fight it).
+
 ## Selectors (Quickshell)
 
 `quickshell/rice/` holds the two pop-ups. Hyprland starts them with `qs -c rice`.

@@ -69,3 +69,19 @@ target   = "~/.local/state/rice/starship.toml"
 needs    = "starship"
 reload   = "true"  # starship reads its config at every prompt
 mkdir    = true
+
+[[app]]
+name     = "zed"
+template = "zed-theme.json"
+target   = "~/.config/zed/themes/rice.json"
+needs    = "zeditor"
+reload   = "true"   # Zed reloads its themes folder by itself
+mkdir    = true
+
+[[app]]
+name     = "vesktop"
+template = "vesktop.css"
+target   = "~/.config/vesktop/themes/rice.css"
+needs    = "vesktop"
+reload   = "true"   # Vencord reloads enabled theme files by itself
+mkdir    = true
