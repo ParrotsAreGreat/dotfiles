@@ -30,6 +30,8 @@ pub struct Theme {
 pub struct Style {
     pub terminal_opacity: f32,
     pub terminal_font_size: f32,
+    /// Background opacity for themed apps that support it (Zed so far), 0.0 to 1.0.
+    pub app_opacity: f32,
     pub blur: bool,
     pub rounding: u32,
 }
@@ -117,6 +119,9 @@ impl Theme {
         if !(0.0..=1.0).contains(&self.style.terminal_opacity) {
             problems.push("style.terminal_opacity must be between 0.0 and 1.0".into());
         }
+        if !(0.0..=1.0).contains(&self.style.app_opacity) {
+            problems.push("style.app_opacity must be between 0.0 and 1.0".into());
+        }
         if self.style.terminal_font_size <= 0.0 {
             problems.push("style.terminal_font_size must be above 0".into());
         }
@@ -154,6 +159,9 @@ impl Theme {
         let st = &self.style;
         v.insert("style.terminal_opacity".into(), st.terminal_opacity.to_string());
         v.insert("style.terminal_font_size".into(), st.terminal_font_size.to_string());
+        v.insert("style.app_opacity".into(), st.app_opacity.to_string());
+        // Same value as a two-digit hex alpha, for "#rrggbbAA" colours: 0.45 -> "73".
+        v.insert("style.app_alpha".into(), format!("{:02x}", (st.app_opacity.clamp(0.0, 1.0) * 255.0).round() as u8));
         v.insert("style.blur".into(), st.blur.to_string());
         v.insert("style.rounding".into(), st.rounding.to_string());
         v

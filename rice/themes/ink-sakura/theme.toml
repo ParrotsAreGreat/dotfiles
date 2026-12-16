@@ -40,6 +40,7 @@ size  = 24
 
 [style]
 terminal_opacity   = 0.85
+app_opacity        = 0.85
 terminal_font_size = 11.0
 blur               = true
 rounding           = 12
