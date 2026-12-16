@@ -92,3 +92,21 @@ template = "firefox.css"
 target   = "~/dotfiles/firefox/chrome/rice.css"   # the profile's chrome/ links here
 needs    = "firefox"
 reload   = "true"   # Firefox reads its CSS at start; restart it to see a switch
+
+# Spotify via Spicetify: user.css first, then color.ini + refresh.
+# `update` hot-reloads the theme files without restarting Spotify; press Ctrl+Shift+R in Spotify to see them.
+[[app]]
+name     = "spicetify-css"
+template = "spicetify-user.css"
+target   = "~/.config/spicetify/Themes/Rice/user.css"
+needs    = "spicetify"
+reload   = "true"
+mkdir    = true
+
+[[app]]
+name     = "spicetify"
+template = "spicetify-color.ini"
+target   = "~/.config/spicetify/Themes/Rice/color.ini"
+needs    = "spicetify"
+reload   = "spicetify update -q >/dev/null 2>&1 || true"
+mkdir    = true
