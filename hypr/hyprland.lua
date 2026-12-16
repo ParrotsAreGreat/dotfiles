@@ -94,6 +94,7 @@ hl.exec_cmd("sleep 1 && awww img ~/.local/state/rice/wallpaper")  -- the active 
 hl.exec_cmd("kitty --class kitty-drop")
 hl.exec_cmd("hyprctl setcursor " .. rice.cursor_theme .. " " .. rice.cursor_size)
 hl.exec_cmd("eww open reactor-side")
+hl.exec_cmd("qs -c rice")  -- theme/wallpaper selectors (quickshell/rice)
 end)
 
 
@@ -346,6 +347,10 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
 
 -- Screenshot: select an area, straight to the clipboard
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
+
+-- Rice selectors (Quickshell): T = theme strip, W = wallpaper carousel. Same key again closes.
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs -c rice ipc call rice themes"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs -c rice ipc call rice wallpapers"))
 
 -- Clipboard history
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
