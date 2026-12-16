@@ -9,6 +9,7 @@ rice apply loji           switch (--dry-run shows what would change)
 rice back                 switch to the previous theme
 rice wallpaper            list this theme's wallpapers (* = showing)
 rice wallpaper city.jpg   show it, and remember it for this theme
+rice list --json          (and `wallpaper --json`) for the selectors
 ```
 
 Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
@@ -31,6 +32,18 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
 - Fresh install: run `rice apply <theme>` once before starting Hyprland, since Waybar,
   swaync and rofi import the generated files. Hyprland itself falls back to
   built-in defaults if `rice.lua` is missing.
+
+## Selectors (Quickshell)
+
+`quickshell/rice/` holds the two pop-ups. Hyprland starts them with `qs -c rice`.
+
+- **Super+Shift+T**: theme strip. Each name is drawn in its own font and colours.
+- **Super+Shift+W**: wallpaper carousel for the active theme.
+- Left/Right or scroll to move, Enter or click the middle one to apply, Esc to close.
+  Nothing changes until you press Enter.
+
+They only show choices and then call `rice apply` or `rice wallpaper`. Needs
+`~/.config/quickshell` linked to `~/dotfiles/quickshell`.
 
 ## A switch, step by step
 
