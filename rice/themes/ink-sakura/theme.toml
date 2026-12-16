@@ -1,0 +1,39 @@
+# Ink & Sakura: the original Fedora theme. Values copied from the existing configs.
+name = "Ink & Sakura"
+mode = "dark"
+
+[palette]
+bg        = "#1d1416"
+surface   = "#2a1d20"
+raised    = "#3b2a2e"
+accent    = "#b8474d"  # crimson
+accent2   = "#d9707a"  # rose
+highlight = "#e8a9a5"  # sakura
+text      = "#f0e6e0"
+muted     = "#6b5a5e"
+info      = "#6a86b0"  # indigo
+warn      = "#d4a45e"  # gold
+error     = "#c95c62"
+ok        = "#82a8a2"  # teal
+
+[terminal]
+foreground = "#f3e4dc"
+background = "#1d1416"
+cursor     = "#e8a9a5"
+selection_fg = "#1d1416"
+selection_bg = "#e8a9a5"
+url        = "#6a86b0"
+ansi = [
+  "#2a1d20", "#b8474d", "#94a37a", "#d4a45e", "#6a86b0", "#e8a9a5", "#82a8a2", "#c4b0a8",
+  "#7d6a6e", "#c95c62", "#a8b78e", "#e0b878", "#b0c4d6", "#f2c4c0", "#9cbfb9", "#f3e4dc",
+]
+
+[fonts]
+mono    = "JetBrainsMono Nerd Font"
+title   = "JetBrainsMono Nerd Font"
+label   = "JetBrainsMono Nerd Font"
+cjk     = "Noto Sans CJK JP"
+
+[cursor]
+theme = "catppuccin-mocha-red-cursors"
+size  = 24
