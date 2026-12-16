@@ -36,6 +36,8 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
 ## Apps that need a one-time step
 
 - **Zed**: `zed/settings.json` uses the theme called "Rice", which is `~/.config/zed/themes/rice.json`.
+- **Firefox**: link the profile's `chrome` folder to `~/dotfiles/firefox/chrome` and set
+  `toolkit.legacyUserProfileCustomizations.stylesheets` to true in about:config. Restart Firefox after a switch.
 - **Vesktop**: turn on `rice.css` once in Settings > Themes (and empty QuickCSS so the old theme doesn't fight it).
 
 ## Selectors (Quickshell)

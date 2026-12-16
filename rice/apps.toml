@@ -85,3 +85,10 @@ target   = "~/.config/vesktop/themes/rice.css"
 needs    = "vesktop"
 reload   = "true"   # Vencord reloads enabled theme files by itself
 mkdir    = true
+
+[[app]]
+name     = "firefox"
+template = "firefox.css"
+target   = "~/dotfiles/firefox/chrome/rice.css"   # the profile's chrome/ links here
+needs    = "firefox"
+reload   = "true"   # Firefox reads its CSS at start; restart it to see a switch
