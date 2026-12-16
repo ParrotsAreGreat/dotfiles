@@ -1,0 +1,42 @@
+# Loji: red vaporwave. Red line art on near-black, CRT glow.
+# Decisions: Phase A doc, 16 Dec 2026.
+name = "Loji"
+mode = "dark"
+
+[palette]
+bg        = "#050101"  # near black, lore page background
+surface   = "#1a0909"  # darkest skyline shadow
+raised    = "#2e0e0e"  # night sky
+accent    = "#d42a2a"  # dot-matrix title red
+accent2   = "#8a1f1f"  # lore body text, building lights
+highlight = "#f0c8c8"  # hot core of the glow
+text      = "#e6b8b8"
+muted     = "#6b2a2a"  # dim code rain
+info      = "#6f63ff"  # the one second hue: GIF chromatic fringe
+warn      = "#e8d0d0"  # pale star white
+error     = "#ff4a4a"  # brightest red, always paired with a symbol
+ok        = "#a39bff"
+
+[terminal]
+foreground = "#e6b8b8"
+background = "#050101"
+cursor     = "#d42a2a"
+selection_fg = "#f0c8c8"
+selection_bg = "#8a1f1f"
+url        = "#6f63ff"
+# 0 black, 1 red, 2 green, 3 yellow, 4 blue, 5 magenta, 6 cyan, 7 white, then the bright versions.
+# Green is blue-violet so git diffs stay readable in an all-red theme.
+ansi = [
+  "#1a0909", "#d42a2a", "#7d72ff", "#e8d0d0", "#4a3fb0", "#8a1f1f", "#c97a7a", "#e6b8b8",
+  "#6b2a2a", "#ff4a4a", "#a39bff", "#f0e0e0", "#6f63ff", "#b03030", "#e0a0a0", "#f0c8c8",
+]
+
+[fonts]
+mono    = "CozetteVector"  # vector Cozette, kitty needs scalable fonts
+title   = "D-DIN Condensed"
+label   = "Doto"
+cjk     = "Noto Sans SC"
+
+[cursor]
+theme = "catppuccin-mocha-red-cursors"  # until the Bibata Loji build exists (M7)
+size  = 24

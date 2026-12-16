@@ -1,0 +1,12 @@
+# Every app the engine themes. Adding one = a template + an entry here.
+#   needs    program that must be installed, otherwise the app is skipped (not an error)
+#   target   generated file; your own config includes it once
+#   reload   shell command run after writing; it should succeed even if the app isn't running
+#   health   optional command that must succeed afterwards, or the switch rolls back
+
+[[app]]
+name     = "kitty"
+template = "kitty.conf"
+target   = "~/.config/kitty/rice.conf"
+needs    = "kitty"
+reload   = "pkill -USR1 -x kitty || true"

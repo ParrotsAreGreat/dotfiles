@@ -1,3 +1,7 @@
 *.kate-swp
 sakura-reactor/target/
 rice/themes/*/wallpapers/
+
+# rice engine: build output and generated per-app files
+rice/engine/target/
+rice.*
