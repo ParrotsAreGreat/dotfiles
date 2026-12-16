@@ -2,9 +2,26 @@
 @import "rice.css";
 
 @-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  /* The new tab follows the theme: Firefox's own new-tab wallpaper is hidden. */
   body, .outer-wrapper {
+    --newtab-wallpaper: none !important;
+    --newtab-background-color: var(--rice-bg) !important;
+    --newtab-background-color-secondary: var(--rice-surface) !important;
+    --newtab-text-primary-color: var(--rice-text) !important;
     background-color: var(--rice-bg) !important;
+    background-image: none !important;
     color: var(--rice-text) !important;
+  }
+  body.hasWallpaper::before, body.hasWallpaper::after {
+    background-image: none !important;
+  }
+  body.hasWallpaper, body.lightWallpaper, body.darkWallpaper {
+    background-image: none !important;
+    background-color: var(--rice-bg) !important;
+  }
+  /* A faint accent glow at the bottom, like the Loji panels. */
+  .outer-wrapper {
+    background-image: radial-gradient(ellipse at 50% 120%, rgba(var(--rice-accent-rgb), 0.18), transparent 60%) !important;
   }
   .search-wrapper .search-handoff-button,
   .search-wrapper input {

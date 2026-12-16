@@ -40,6 +40,41 @@
   --color-accent-primary: var(--rice-accent) !important;
 }
 
+/* Firefox themes (even the built-in Dark one) paint the bars themselves,
+   so set the backgrounds on the elements too, not only the variables. */
+#navigator-toolbox,
+#TabsToolbar,
+#titlebar {
+  background-color: var(--rice-bg) !important;
+  background-image: none !important;
+  color: var(--rice-text) !important;
+}
+#nav-bar,
+#PersonalToolbar,
+#toolbar-menubar {
+  background-color: var(--rice-surface) !important;
+  background-image: none !important;
+  color: var(--rice-text) !important;
+}
+#urlbar-background,
+#searchbar {
+  background-color: var(--rice-bg) !important;
+  border-color: var(--rice-raised) !important;
+}
+#urlbar[focused] #urlbar-background {
+  border-color: var(--rice-accent) !important;
+}
+.tab-background[selected] {
+  background-color: var(--rice-raised) !important;
+  background-image: none !important;
+}
+.tabbrowser-tab {
+  color: var(--rice-dim) !important;
+}
+.tabbrowser-tab[selected] {
+  color: var(--rice-text) !important;
+}
+
 /* A thin accent line on the active tab. */
 .tab-background[selected] {
   border-top: 2px solid var(--rice-accent) !important;
