@@ -78,12 +78,18 @@
 
 /* Let the page area be see-through, so the new tab can show the desktop.
    Websites still paint their own backgrounds. */
+:root {
+  --tabpanel-background-color: transparent !important;
+}
 #main-window,
 #browser,
 #tabbrowser-tabbox,
 #tabbrowser-tabpanels,
-.browserStack {
+.browserContainer,
+.browserStack,
+browser {
   background: transparent !important;
+  background-color: transparent !important;
 }
 
 /* A thin accent line on the active tab. */

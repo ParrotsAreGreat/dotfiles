@@ -5,6 +5,7 @@
   /* The new tab follows the theme: Firefox's own new-tab wallpaper is hidden,
      and the background is as see-through as the theme's app_opacity. */
   html:root {
+    --newtab-background-color: transparent !important;
     background-color: transparent !important;
   }
   body, .outer-wrapper {
