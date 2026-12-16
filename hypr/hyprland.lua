@@ -85,7 +85,7 @@ hl.on("hyprland.start", function ()
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 hl.exec_cmd("wl-paste --type text --watch cliphist store")
 hl.exec_cmd("wl-paste --type image --watch cliphist store")
-hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XCURSOR_THEME XCURSOR_SIZE")
 hl.exec_cmd("systemctl --user start hyprpolkitagent")
 hl.exec_cmd("waybar")
 hl.exec_cmd("swaync")
@@ -103,8 +103,11 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+-- Cursor follows the active theme, so apps started from Hyprland get it too.
+hl.env("XCURSOR_THEME", rice.cursor_theme)
+hl.env("XCURSOR_SIZE", tostring(rice.cursor_size))
+hl.env("HYPRCURSOR_THEME", rice.cursor_theme)
+hl.env("HYPRCURSOR_SIZE", tostring(rice.cursor_size))
 -- hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
 
 
