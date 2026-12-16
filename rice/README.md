@@ -38,6 +38,8 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
 - **Zed**: `zed/settings.json` uses the theme called "Rice", which is `~/.config/zed/themes/rice.json`.
 - **Firefox**: link the profile's `chrome` folder to `~/dotfiles/firefox/chrome` and set
   `toolkit.legacyUserProfileCustomizations.stylesheets` to true in about:config. Restart Firefox after a switch.
+- **Spotify (Spicetify)**: once, `spicetify config current_theme Rice color_scheme rice` then
+  `spicetify backup apply`. After that a switch runs `spicetify update`; press Ctrl+Shift+R in Spotify to see it.
 - **Vesktop**: turn on `rice.css` once in Settings > Themes (and empty QuickCSS so the old theme doesn't fight it).
 
 ## Selectors (Quickshell)
