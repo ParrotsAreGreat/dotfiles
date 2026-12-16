@@ -5,10 +5,12 @@
 //!   rice check <theme>      check a theme without changing anything
 //!   rice apply <theme>      switch (add --dry-run to only show what would change)
 //!   rice back               switch to the theme you had before
+//!   rice wallpaper [file]   list this theme's wallpapers, or switch to one
 
 mod apply;
 mod render;
 mod theme;
+mod wallpaper;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -54,6 +56,30 @@ fn switch(p: &apply::Paths, id: &str, flags: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn wallpaper_cmd(p: &apply::Paths, pick: Option<&String>) -> Result<(), String> {
+    let id = read_state(p, "current").ok_or("no theme applied yet, run `rice apply <theme>` first")?;
+    let theme = theme::load(&p.rice.join("themes").join(&id))?;
+    match pick {
+        Some(name) => {
+            let path = wallpaper::remember(p, &id, name)?;
+            wallpaper::show(p, &path);
+            Ok(())
+        }
+        None => {
+            let active = wallpaper::chosen(p, &id, &theme);
+            let files = wallpaper::list(p, &id);
+            if files.is_empty() {
+                println!("no wallpapers in themes/{id}/wallpapers/ yet");
+            }
+            for f in files {
+                let mark = if f == active { "*" } else { " " };
+                println!("{mark} {}", f.file_name().unwrap_or_default().to_string_lossy());
+            }
+            Ok(())
+        }
+    }
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let p = paths();
@@ -76,8 +102,9 @@ fn main() -> ExitCode {
             Some(prev) => switch(&p, &prev, &args[1..]),
             None => Err("no previous theme yet".into()),
         },
+        Some("wallpaper") => wallpaper_cmd(&p, args.get(1)),
         _ => {
-            eprintln!("usage: rice list | current | check <theme> | apply <theme> [--dry-run] [--force] | back");
+            eprintln!("usage: rice list | current | check <theme> | apply <theme> [--dry-run] [--force] | back | wallpaper [file]");
             return ExitCode::from(2);
         }
     };

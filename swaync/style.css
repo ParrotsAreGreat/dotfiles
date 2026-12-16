@@ -1,13 +1,7 @@
-@define-color base    #1d1416;
-@define-color surface #2a1d20;
-@define-color overlay #3b2a2e;
-@define-color paper   #f3e4dc;
-@define-color dim     #c4b0a8;
-@define-color crimson #b8474d;
-@define-color sakura  #e8a9a5;
-@define-color gold    #d4a45e;
+/* Colours and font come from the active theme (rice.css). */
+@import "rice.css";
 
-* { font-family: "JetBrainsMono Nerd Font"; font-size: 13px; }
+* { font-size: 13px; }
 
 .notification-row { outline: none; background: transparent; }
 

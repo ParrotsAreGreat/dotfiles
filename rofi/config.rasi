@@ -1,4 +1,5 @@
-/* rofi: Ink & Sakura */
+/* rofi. Colours and font come from the active theme. */
+@import "rice.rasi"
 configuration {
     modi: "drun,run,window";
     show-icons: true;
@@ -7,19 +8,9 @@ configuration {
     display-run: "";
     display-window: "";
     drun-display-format: "{name}";
-    font: "JetBrainsMono Nerd Font 12";
 }
 
 * {
-    base:    #1d1416e6;
-    surface: #2a1d20;
-    overlay: #3b2a2e;
-    muted:   #7d6a6e;
-    paper:   #f3e4dc;
-    crimson: #b8474d;
-    sakura:  #e8a9a5;
-    gold:    #d4a45e;
-
     background-color: transparent;
     text-color: @paper;
 }

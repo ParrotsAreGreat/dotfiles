@@ -53,6 +53,23 @@ local fileManager = "dolphin"
 local menu        = "hyprlauncher"
 
 
+-- Theme values come from rice.lua, written by `rice apply <theme>`.
+-- If it's missing or broken, these Ink & Sakura defaults keep Hyprland working.
+local rice = {
+    active_border   = { colors = {"rgba(b8474dff)", "rgba(e8a9a5ff)"}, angle = 45 },
+    inactive_border = "rgba(3b2a2eaa)",
+    shadow_color    = 0xee1a1a1a,
+    blur            = true,
+    rounding        = 12,
+    cursor_theme    = "catppuccin-mocha-red-cursors",
+    cursor_size     = 24,
+}
+-- dofile, not require: require caches the file, so a reload would miss a theme switch.
+local ok, generated = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/rice.lua")
+if ok and type(generated) == "table" then
+    for k, v in pairs(generated) do rice[k] = v end
+end
+
 -------------------
 ---- AUTOSTART ----
 -------------------
@@ -73,9 +90,9 @@ hl.exec_cmd("systemctl --user start hyprpolkitagent")
 hl.exec_cmd("waybar")
 hl.exec_cmd("swaync")
 hl.exec_cmd("awww-daemon")
-hl.exec_cmd("sleep 1 && awww img ~/Pictures/teto-guitar.jpg")
+hl.exec_cmd("sleep 1 && awww img ~/.local/state/rice/wallpaper")  -- the active theme's wallpaper
 hl.exec_cmd("kitty --class kitty-drop")
-hl.exec_cmd("hyprctl setcursor catppuccin-mocha-red-cursors 24")
+hl.exec_cmd("hyprctl setcursor " .. rice.cursor_theme .. " " .. rice.cursor_size)
 hl.exec_cmd("eww open reactor-side")
 end)
 
@@ -123,8 +140,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(b8474dff)", "rgba(e8a9a5ff)"}, angle = 45 },
-            inactive_border = "rgba(3b2a2eaa)",
+            active_border   = rice.active_border,
+            inactive_border = rice.inactive_border,
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -137,7 +154,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 12,
+        rounding       = rice.rounding,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -148,11 +165,11 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = rice.shadow_color,
         },
 
         blur = {
-            enabled   = true,
+            enabled   = rice.blur,
             size      = 4,
             passes    = 1,
             vibrancy  = 0.1696,

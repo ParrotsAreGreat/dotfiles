@@ -1,17 +1,7 @@
-/* Waybar style: Ink & Sakura (plum base) */
-@define-color base     #1d1416;
-@define-color surface  #2a1d20;
-@define-color overlay  #3b2a2e;
-@define-color muted    #7d6a6e;
-@define-color dim      #c4b0a8;
-@define-color paper    #f3e4dc;
-@define-color crimson  #b8474d;
-@define-color sakura   #e8a9a5;
-@define-color gold     #d4a45e;
-@define-color indigo   #6a86b0;
+/* Waybar style. Colours and font come from the active theme (rice.css). */
+@import "rice.css";
 
 * {
-  font-family: "JetBrainsMono Nerd Font";
   font-size: 13px;
   border: none;
   border-radius: 0;

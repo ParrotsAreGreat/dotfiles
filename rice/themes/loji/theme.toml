@@ -40,3 +40,12 @@ cjk     = "Noto Sans SC"
 [cursor]
 theme = "catppuccin-mocha-red-cursors"  # until the Bibata Loji build exists (M7)
 size  = 24
+
+[style]
+terminal_opacity   = 0.45   # very see-through, like the monochrome reference
+terminal_font_size = 11.0
+blur               = false  # crisp wallpaper behind windows
+rounding           = 12
+
+[wallpaper]
+default = "shanghai-night-red-1920x1080.jpg"  # put it in themes/loji/wallpapers/

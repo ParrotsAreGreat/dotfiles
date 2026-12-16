@@ -1,8 +1,12 @@
 # Every app the engine themes. Adding one = a template + an entry here.
 #   needs    program that must be installed, otherwise the app is skipped (not an error)
-#   target   generated file; your own config includes it once
-#   reload   shell command run after writing; it should succeed even if the app isn't running
+#   template file in rice/templates/          } leave both out for an app that
+#   target   generated file; your config      } only needs a command (the cursor)
+#            includes it once
+#   reload   shell command run afterwards; it should succeed even if the app isn't
+#            running. Can use theme names like {{cursor.theme}}.
 #   health   optional command that must succeed afterwards, or the switch rolls back
+#   mkdir    create the target's folder if missing
 
 [[app]]
 name     = "kitty"
@@ -10,3 +14,58 @@ template = "kitty.conf"
 target   = "~/.config/kitty/rice.conf"
 needs    = "kitty"
 reload   = "pkill -USR1 -x kitty || true"
+
+[[app]]
+name     = "hyprland"
+template = "hyprland.lua"
+target   = "~/.config/hypr/rice.lua"
+needs    = "hyprctl"
+reload   = "hyprctl reload >/dev/null || true"
+
+[[app]]
+name     = "cursor"
+needs    = "hyprctl"
+reload   = "hyprctl setcursor {{cursor.theme}} {{cursor.size}} >/dev/null; gsettings set org.gnome.desktop.interface cursor-theme '{{cursor.theme}}' 2>/dev/null; true"
+
+[[app]]
+name     = "waybar"
+template = "waybar.css"
+target   = "~/.config/waybar/rice.css"
+needs    = "waybar"
+reload   = "pkill -USR2 -x waybar || true"
+
+[[app]]
+name     = "swaync"
+template = "swaync.css"
+target   = "~/.config/swaync/rice.css"
+needs    = "swaync"
+reload   = "swaync-client -rs >/dev/null 2>&1 || true"
+
+[[app]]
+name     = "rofi"
+template = "rofi.rasi"
+target   = "~/.config/rofi/rice.rasi"
+needs    = "rofi"
+reload   = "true"  # read fresh every time rofi opens
+
+[[app]]
+name     = "gtk3"
+template = "gtk.css"
+target   = "~/.config/gtk-3.0/rice.css"
+needs    = "thunar"
+reload   = "true"  # GTK apps pick it up when they next start
+
+[[app]]
+name     = "gtk4"
+template = "gtk.css"
+target   = "~/.config/gtk-4.0/rice.css"
+needs    = "thunar"
+reload   = "true"
+
+[[app]]
+name     = "starship"
+template = "starship.toml"
+target   = "~/.local/state/rice/starship.toml"
+needs    = "starship"
+reload   = "true"  # starship reads its config at every prompt
+mkdir    = true
