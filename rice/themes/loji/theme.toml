@@ -32,7 +32,7 @@ ansi = [
 ]
 
 [fonts]
-mono    = "CozetteVector"  # vector Cozette, kitty needs scalable fonts
+mono    = "DepartureMono Nerd Font"
 title   = "D-DIN Condensed"
 label   = "Doto"
 cjk     = "Noto Sans SC"
