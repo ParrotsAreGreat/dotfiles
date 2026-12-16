@@ -2,22 +2,29 @@
 @import "rice.css";
 
 @-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
-  /* The new tab follows the theme: Firefox's own new-tab wallpaper is hidden. */
+  /* The new tab follows the theme: Firefox's own new-tab wallpaper is hidden,
+     and the background is as see-through as the theme's app_opacity. */
+  html:root {
+    background-color: transparent !important;
+  }
   body, .outer-wrapper {
     --newtab-wallpaper: none !important;
-    --newtab-background-color: var(--rice-bg) !important;
+    --newtab-background-color: rgba(var(--rice-bg-rgb), var(--rice-opacity)) !important;
     --newtab-background-color-secondary: var(--rice-surface) !important;
     --newtab-text-primary-color: var(--rice-text) !important;
-    background-color: var(--rice-bg) !important;
+    background-color: transparent !important;
     background-image: none !important;
     color: var(--rice-text) !important;
+  }
+  body {
+    background-color: rgba(var(--rice-bg-rgb), var(--rice-opacity)) !important;
   }
   body.hasWallpaper::before, body.hasWallpaper::after {
     background-image: none !important;
   }
   body.hasWallpaper, body.lightWallpaper, body.darkWallpaper {
     background-image: none !important;
-    background-color: var(--rice-bg) !important;
+    background-color: rgba(var(--rice-bg-rgb), var(--rice-opacity)) !important;
   }
   /* A faint accent glow at the bottom, like the Loji panels. */
   .outer-wrapper {
@@ -54,5 +61,5 @@
 
 /* Blank page shown while a site loads: no white flash. */
 @-moz-document url("about:blank") {
-  html { background-color: var(--rice-bg) !important; }
+  html { background-color: rgba(var(--rice-bg-rgb), var(--rice-opacity)) !important; }
 }

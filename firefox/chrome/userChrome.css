@@ -1,6 +1,7 @@
 /* Firefox window (tabs, toolbars, menus). Colours come from rice.css,
    which `rice apply` writes next to this file. Restart Firefox to see a switch.
-   Needs about:config: toolkit.legacyUserProfileCustomizations.stylesheets = true */
+   Needs about:config: toolkit.legacyUserProfileCustomizations.stylesheets = true
+   and, for the see-through new tab, browser.tabs.allow_transparent_browser = true */
 @import "rice.css";
 
 :root {
@@ -73,6 +74,16 @@
 }
 .tabbrowser-tab[selected] {
   color: var(--rice-text) !important;
+}
+
+/* Let the page area be see-through, so the new tab can show the desktop.
+   Websites still paint their own backgrounds. */
+#main-window,
+#browser,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserStack {
+  background: transparent !important;
 }
 
 /* A thin accent line on the active tab. */
