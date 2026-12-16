@@ -20,6 +20,25 @@ pub struct Theme {
     pub terminal: Terminal,
     pub fonts: BTreeMap<String, String>,
     pub cursor: Cursor,
+    pub style: Style,
+    pub wallpaper: Wallpaper,
+}
+
+/// Look-and-feel values that differ per theme but aren't colours.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Style {
+    pub terminal_opacity: f32,
+    pub terminal_font_size: f32,
+    pub blur: bool,
+    pub rounding: u32,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Wallpaper {
+    /// File name inside themes/<id>/wallpapers/, or a full/~ path.
+    pub default: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -95,6 +114,12 @@ impl Theme {
                 problems.push(format!("terminal.ansi[{i}] = \"{v}\" is not #rrggbb"));
             }
         }
+        if !(0.0..=1.0).contains(&self.style.terminal_opacity) {
+            problems.push("style.terminal_opacity must be between 0.0 and 1.0".into());
+        }
+        if self.style.terminal_font_size <= 0.0 {
+            problems.push("style.terminal_font_size must be above 0".into());
+        }
         if problems.is_empty() { Ok(()) } else { Err(problems.join("\n  ")) }
     }
 
@@ -126,6 +151,11 @@ impl Theme {
         }
         v.insert("cursor.theme".into(), self.cursor.theme.clone());
         v.insert("cursor.size".into(), self.cursor.size.to_string());
+        let st = &self.style;
+        v.insert("style.terminal_opacity".into(), st.terminal_opacity.to_string());
+        v.insert("style.terminal_font_size".into(), st.terminal_font_size.to_string());
+        v.insert("style.blur".into(), st.blur.to_string());
+        v.insert("style.rounding".into(), st.rounding.to_string());
         v
     }
 }

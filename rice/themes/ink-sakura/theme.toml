@@ -37,3 +37,12 @@ cjk     = "Noto Sans CJK JP"
 [cursor]
 theme = "catppuccin-mocha-red-cursors"
 size  = 24
+
+[style]
+terminal_opacity   = 0.85
+terminal_font_size = 11.0
+blur               = true
+rounding           = 12
+
+[wallpaper]
+default = "~/Pictures/teto-guitar.jpg"  # what Hyprland showed before rice

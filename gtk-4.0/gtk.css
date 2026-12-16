@@ -1,2 +1,4 @@
 
 @import 'colors.css';
+/* rice: theme colours on top of KDE's colors.css */
+@import 'rice.css';
