@@ -349,7 +349,7 @@ hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
 
 -- Screenshot: select an area, straight to the clipboard
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprscreenshot --action copy --notify"))
 
 -- Rice selectors (Quickshell): T = theme strip, W = wallpaper carousel. Same key again closes.
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs -c rice ipc call rice themes"))
@@ -500,3 +500,11 @@ end
             match     = { class = "kitty-drop" },
             workspace = "special:term silent",
         })
+
+        -- Screenshot: select an area, straight to the clipboard.
+        -- -z freezes the screen the moment you press the keys, so a scoreboard you're
+        -- holding open with Tab stays in the picture while you drag.
+        hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -z --clipboard-only"))
+
+        -- Instant shot of the whole monitor you're on: no dragging, saved to a file and copied.
+        hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("hyprshot -m output -m active -o ~/Pictures/Screenshots"))
