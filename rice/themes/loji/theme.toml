@@ -52,10 +52,10 @@ rounding           = 12
 default = "shanghai-night-red-1920x1080.jpg"  # put it in themes/loji/wallpapers/
 
 [fetch]
-# Loji from the Long March lore art, background removed (glowing lines only).
+# Loji from the Long March lore art, background removed (glowing lines only), cut at the chest.
 # Fan art: the PNG stays on this PC (gitignored), put it in themes/loji/fetch/.
 logo   = "loji-lines.png"
 type   = "kitty-direct"  # a real picture, kitty only
 color  = "#d42a2a"
-width  = 34              # cells; tweak these two if she looks squashed
-height = 26
+width  = 46              # cells; tweak these two if she looks squashed
+height = 24
