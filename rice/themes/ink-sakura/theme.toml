@@ -47,3 +47,8 @@ rounding           = 12
 
 [wallpaper]
 default = "~/Pictures/teto-guitar.jpg"  # what Hyprland showed before rice
+
+[fetch]
+logo  = "~/.config/fastfetch/griffin.txt"  # gold braille griffin
+type  = "file"
+color = "#d4a45e"

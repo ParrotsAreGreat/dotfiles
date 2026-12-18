@@ -110,3 +110,12 @@ target   = "~/.config/spicetify/Themes/Rice/color.ini"
 needs    = "spicetify"
 reload   = "spicetify update -q >/dev/null 2>&1 || true"
 mkdir    = true
+
+# fastfetch has no includes, so the whole config is generated; fish runs fastfetch with it.
+[[app]]
+name     = "fastfetch"
+template = "fastfetch.jsonc"
+target   = "~/.local/state/rice/fastfetch.jsonc"
+needs    = "fastfetch"
+reload   = "true"   # read every time it runs
+mkdir    = true

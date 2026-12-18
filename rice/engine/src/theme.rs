@@ -22,7 +22,27 @@ pub struct Theme {
     pub cursor: Cursor,
     pub style: Style,
     pub wallpaper: Wallpaper,
+    pub fetch: Fetch,
 }
+
+/// The fastfetch logo: text art with $1 colour slots, or a real picture.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Fetch {
+    /// File name inside themes/<id>/fetch/, or a full/~ path.
+    pub logo: String,
+    /// fastfetch logo type: "file" for text art, "kitty-direct" for a PNG in kitty.
+    #[serde(rename = "type")]
+    pub kind: String,
+    /// Colour for $1 in text art, and for the title line.
+    pub color: String,
+    /// Logo size in terminal cells. Pictures need both; text art can leave them out.
+    pub width: Option<u32>,
+    pub height: Option<u32>,
+}
+
+/// Logo types we know fastfetch accepts with a file as the source.
+pub const FETCH_TYPES: [&str; 6] = ["file", "file-raw", "kitty", "kitty-direct", "sixel", "chafa"];
 
 /// Look-and-feel values that differ per theme but aren't colours.
 #[derive(Debug, Deserialize)]
@@ -125,6 +145,16 @@ impl Theme {
         if self.style.terminal_font_size <= 0.0 {
             problems.push("style.terminal_font_size must be above 0".into());
         }
+        let f = &self.fetch;
+        if !FETCH_TYPES.contains(&f.kind.as_str()) {
+            problems.push(format!("fetch.type = \"{}\" is not one of {}", f.kind, FETCH_TYPES.join(", ")));
+        }
+        if !is_hex(&f.color) {
+            problems.push(format!("fetch.color = \"{}\" is not #rrggbb", f.color));
+        }
+        if f.kind.starts_with("kitty") && (f.width.is_none() || f.height.is_none()) {
+            problems.push("fetch.width and fetch.height are needed for a picture logo".into());
+        }
         if problems.is_empty() { Ok(()) } else { Err(problems.join("\n  ")) }
     }
 
@@ -164,6 +194,14 @@ impl Theme {
         v.insert("style.app_alpha".into(), format!("{:02x}", (st.app_opacity.clamp(0.0, 1.0) * 255.0).round() as u8));
         v.insert("style.blur".into(), st.blur.to_string());
         v.insert("style.rounding".into(), st.rounding.to_string());
+        // fetch.logo is filled in by apply, which knows where the theme folder is.
+        let f = &self.fetch;
+        v.insert("fetch.type".into(), f.kind.clone());
+        v.insert("fetch.color".into(), f.color.clone());
+        // JSON null means "work it out yourself" to fastfetch.
+        let cells = |n: Option<u32>| n.map_or("null".to_string(), |n| n.to_string());
+        v.insert("fetch.width".into(), cells(f.width));
+        v.insert("fetch.height".into(), cells(f.height));
         v
     }
 }

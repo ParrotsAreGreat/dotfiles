@@ -1,5 +1,6 @@
 //! A tiny template language: `{{palette.bg}}`, plus two filters:
-//! `{{palette.bg|nohash}}` gives `050101`, `{{palette.bg|rgb}}` gives `5, 1, 1`.
+//! `{{palette.bg|nohash}}` gives `050101`, `{{palette.bg|rgb}}` gives `5, 1, 1`,
+//! `{{palette.bg|ansi}}` gives `38;2;5;1;1` (a true-colour terminal code).
 //! An unknown name is an error, never an empty string.
 
 use std::collections::BTreeMap;
@@ -35,12 +36,13 @@ fn apply_filter(value: &str, filter: Option<&str>) -> Result<String, String> {
     match filter {
         None => Ok(value.to_string()),
         Some("nohash") => Ok(value.trim_start_matches('#').to_string()),
-        Some("rgb") => {
+        Some(f @ ("rgb" | "ansi")) => {
             let hex = value.trim_start_matches('#');
-            let byte = |i: usize| u8::from_str_radix(&hex[i..i + 2], 16);
+            let byte = |i: usize| hex.get(i..i + 2).and_then(|h| u8::from_str_radix(h, 16).ok());
             match (hex.len(), byte(0), byte(2), byte(4)) {
-                (6, Ok(r), Ok(g), Ok(b)) => Ok(format!("{r}, {g}, {b}")),
-                _ => Err(format!("|rgb needs a #rrggbb colour, got \"{value}\"")),
+                (6, Some(r), Some(g), Some(b)) if f == "rgb" => Ok(format!("{r}, {g}, {b}")),
+                (6, Some(r), Some(g), Some(b)) => Ok(format!("38;2;{r};{g};{b}")),
+                _ => Err(format!("|{f} needs a #rrggbb colour, got \"{value}\"")),
             }
         }
         Some(other) => Err(format!("unknown filter |{other}")),
@@ -61,6 +63,7 @@ mod tests {
         assert_eq!(render("x {{palette.bg}} y", &v).unwrap(), "x #0a0b0c y");
         assert_eq!(render("{{ palette.bg | nohash }}", &v).unwrap(), "0a0b0c");
         assert_eq!(render("{{palette.bg|rgb}}", &v).unwrap(), "10, 11, 12");
+        assert_eq!(render("{{palette.bg|ansi}}", &v).unwrap(), "38;2;10;11;12");
     }
 
     #[test]
