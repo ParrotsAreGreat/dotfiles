@@ -40,6 +40,10 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
   `toolkit.legacyUserProfileCustomizations.stylesheets` to true in about:config. Restart Firefox after a switch.
 - **Spotify (Spicetify)**: once, `spicetify config current_theme Rice color_scheme rice` then
   `spicetify backup apply`. After that a switch runs `spicetify update`; press Ctrl+Shift+R in Spotify to see it.
+- **fastfetch**: each theme's `[fetch]` picks the logo. Text art (`type = "file"`, `$1` = `fetch.color`) or a
+  picture (`type = "kitty-direct"`, needs `width`/`height` in cells). Picture files go in `themes/<id>/fetch/`
+  and are gitignored, since they're often fan art: copy them in by hand on a new PC. fish runs fastfetch with the
+  generated config at shell start.
 - **Vesktop**: turn on `rice.css` once in Settings > Themes (and empty QuickCSS so the old theme doesn't fight it).
 
 ## Selectors (Quickshell)

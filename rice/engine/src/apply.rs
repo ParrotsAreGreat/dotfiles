@@ -138,11 +138,26 @@ fn missing_fonts(t: &theme::Theme) -> Vec<String> {
     missing
 }
 
+/// Point fetch.logo at the theme's logo file. A missing logo is only a warning:
+/// fastfetch then shows its own distro logo instead of an empty space.
+fn fetch_logo(theme_dir: &Path, theme: &theme::Theme, vars: &mut std::collections::BTreeMap<String, String>) {
+    let name = &theme.fetch.logo;
+    let path = if name.contains('/') { expand(name) } else { theme_dir.join("fetch").join(name) };
+    if path.is_file() {
+        vars.insert("fetch.logo".into(), path.display().to_string());
+    } else {
+        println!("  warning: fetch logo {} is missing, fastfetch will show its own", path.display());
+        vars.insert("fetch.logo".into(), String::new());
+        vars.insert("fetch.type".into(), "auto".into());
+    }
+}
+
 pub fn apply(paths: &Paths, id: &str, opts: &Options) -> Result<(), String> {
     // 1. Check: theme, apps, templates. Nothing is touched if any of this fails.
     let theme_dir = paths.rice.join("themes").join(id);
     let theme = theme::load(&theme_dir).map_err(|e| format!("theme \"{id}\":\n  {e}"))?;
-    let vars = theme.vars(id);
+    let mut vars = theme.vars(id);
+    fetch_logo(&theme_dir, &theme, &mut vars);
     let apps = load_apps(&paths.rice)?;
 
     for f in missing_fonts(&theme) {
