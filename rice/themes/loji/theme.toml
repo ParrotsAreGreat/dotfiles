@@ -57,5 +57,5 @@ default = "shanghai-night-red-1920x1080.jpg"  # put it in themes/loji/wallpapers
 logo   = "loji-lines.png"
 type   = "kitty-direct"  # a real picture, kitty only
 color  = "#d42a2a"
-width  = 46              # cells; tweak these two if she looks squashed
-height = 24
+width  = 30              # cells; tweak these two if she looks squashed
+height = 16
