@@ -10,7 +10,8 @@
   /* Accents */
   --is-crimson: {{palette.accent}};        /* active / focus / buttons */
   --is-crimson-hover: {{palette.error}};
-  --is-sakura: {{palette.highlight}};      /* links, highlights */
+  --is-sakura: {{palette.highlight}};      /* highlights */
+  --is-link: {{palette.info}};             /* links: the one hue that isn't the accent */
   --is-rose: {{palette.accent2}};          /* category headers */
   --is-indigo: {{palette.info}};           /* info */
 
@@ -68,8 +69,8 @@
   --text-muted: var(--is-text-faint);
   --header-primary: var(--is-text);
   --header-secondary: var(--is-sakura);
-  --text-link: var(--is-sakura);
-  --channels-default: var(--is-text-muted);
+  --text-link: var(--is-link);
+  --channels-default: rgba({{palette.text|rgb}}, 0.75);
   --interactive-normal: var(--is-text-muted);
   --interactive-hover: var(--is-text);
   --interactive-active: var(--is-text);
@@ -125,10 +126,42 @@ nav[aria-label="Servers sidebar"],
   background: rgba(var(--is-surface), var(--is-alpha-side)) !important;
 }
 
-/* Channel category headers */
-[class*="containerDefault_"] [class*="name_"][class*="overflow_"],
-h2[class*="name_"] {
-  color: var(--is-rose) !important;
+/* ---------- Channel list ---------- */
+/* Read channels: clearly readable, a step below full text. */
+[class*="containerDefault_"] [class*="name_"] {
+  color: rgba({{palette.text|rgb}}, 0.75) !important;
+}
+/* Unread channels: bright, bold, with an accent bar on the left. */
+[class*="modeUnread_"] [class*="name_"] {
+  color: var(--is-sakura) !important;
+  font-weight: 700 !important;
+}
+[class*="containerDefault_"] [class*="unread_"] {
+  background-color: var(--is-crimson) !important;
+  width: 4px !important;
+}
+/* The channel you're in. */
+[class*="modeSelected_"] [class*="name_"] {
+  color: var(--is-text) !important;
+  font-weight: 600 !important;
+}
+/* Muted channels fade out. */
+[class*="modeMuted_"] [class*="name_"] {
+  color: var(--is-text-faint) !important;
+  font-weight: 400 !important;
+}
+/* Category headers */
+h2[class*="name_"],
+h3[class*="name_"] {
+  color: var(--is-crimson) !important;
+}
+
+/* ---------- Links stand out from text ---------- */
+[class*="markup_"] a,
+a[class*="anchor_"] {
+  color: var(--is-link) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
 }
 
 /* Unread / notification pills */
