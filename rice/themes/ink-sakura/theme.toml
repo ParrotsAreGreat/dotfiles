@@ -15,6 +15,7 @@ info      = "#6a86b0"  # indigo
 warn      = "#d4a45e"  # gold
 error     = "#c95c62"
 ok        = "#82a8a2"  # teal
+light     = "#ff1530"  # RAM lights: crimson, stronger than the accent because LEDs wash colours out
 
 [terminal]
 foreground = "#f3e4dc"
