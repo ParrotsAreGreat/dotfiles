@@ -11,6 +11,10 @@ pub const ROLES: [&str; 12] = [
     "warn", "error", "ok",
 ];
 
+fn default_channel_opacity() -> f32 {
+    0.7
+}
+
 /// Roles a theme may leave out, and the role each one copies when it does.
 /// label: borders, panel labels, bars, channel names. signal: active workspace, mention
 /// badges, hot temperatures. hover: buttons under the mouse.
@@ -97,6 +101,9 @@ pub struct Style {
     /// Neon glow on text in Vesktop, in pixels. 0 = none.
     #[serde(default)]
     pub glow: u32,
+    /// How bright read Discord channels and DMs are, 0.0 to 1.0 of the label colour.
+    #[serde(default = "default_channel_opacity")]
+    pub channel_opacity: f32,
 }
 
 #[derive(Debug, Deserialize)]
@@ -185,6 +192,9 @@ impl Theme {
         if !(0.0..=1.0).contains(&self.style.app_opacity) {
             problems.push("style.app_opacity must be between 0.0 and 1.0".into());
         }
+        if !(0.0..=1.0).contains(&self.style.channel_opacity) {
+            problems.push("style.channel_opacity must be between 0.0 and 1.0".into());
+        }
         if self.style.terminal_font_size <= 0.0 {
             problems.push("style.terminal_font_size must be above 0".into());
         }
@@ -256,6 +266,7 @@ impl Theme {
         v.insert("style.rounding".into(), st.rounding.to_string());
         v.insert("style.crt".into(), st.crt.to_string());
         v.insert("style.glow".into(), st.glow.to_string());
+        v.insert("style.channel_opacity".into(), st.channel_opacity.to_string());
         // fetch.logo is filled in by apply, which knows where the theme folder is.
         let f = &self.fetch;
         v.insert("fetch.type".into(), f.kind.clone());

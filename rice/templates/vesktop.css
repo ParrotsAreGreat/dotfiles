@@ -129,7 +129,7 @@ nav[aria-label="Servers sidebar"],
 /* ---------- Channel list ---------- */
 /* Read channels: the accent, dimmed a bit so unread ones pop. */
 [class*="containerDefault_"] [class*="name_"] {
-  color: rgba({{palette.label|rgb}}, 0.7) !important;
+  color: rgba({{palette.label|rgb}}, {{style.channel_opacity}}) !important;
 }
 /* Unread channels: bright, bold, with an accent bar on the left. */
 [class*="modeUnread_"] [class*="name_"] {
@@ -153,7 +153,7 @@ nav[aria-label="Servers sidebar"],
 /* Direct messages list: same idea as channels. */
 [class*="privateChannels_"] [class*="name_"],
 [class*="privateChannels_"] [class*="name_"] * {
-  color: rgba({{palette.label|rgb}}, 0.7) !important;
+  color: rgba({{palette.label|rgb}}, {{style.channel_opacity}}) !important;
   opacity: 1 !important;
 }
 [class*="privateChannels_"] [class*="subText_"],

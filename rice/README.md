@@ -76,7 +76,7 @@ Optional palette roles, for a theme that wants its colour in few places: `label`
 labels, bars, channel names; defaults to the accent), `signal` (active workspace, mention badges,
 hot temperatures; defaults to the accent) and `hover` (buttons under the mouse; defaults to error).
 ASCII uses them to stay grey with red only for what matters. `[style] glow` is the neon glow on
-Discord names in pixels (0 = off).
+Discord names in pixels (0 = off), and `channel_opacity` how bright read channels are (default 0.7).
 
 They only show choices and then call `rice apply` or `rice wallpaper`. Needs
 `~/.config/quickshell` linked to `~/dotfiles/quickshell`.
