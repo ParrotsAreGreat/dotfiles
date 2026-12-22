@@ -140,6 +140,24 @@ Scope {
                 }
 
                 Item { Layout.fillHeight: true }   // push everything up
+
+                // The theme's emblem at the bottom (Loji: the Long March coat of arms).
+                // Put a PNG at rice/themes/<theme>/sysmon/emblem.png; it's gitignored
+                // because it's usually fan art. No file, no emblem.
+                Image {
+                    id: emblem
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: 220
+                    Layout.preferredHeight: 220
+                    Layout.bottomMargin: 8
+                    visible: status === Image.Ready
+                    source: "file://" + Quickshell.env("HOME") + "/dotfiles/rice/themes/" + Theme.themeId + "/sysmon/emblem.png"
+                    fillMode: Image.PreserveAspectFit
+                    sourceSize.width: 440                // sharp, without loading a huge file
+                    smooth: true
+                    mipmap: true
+                    cache: false
+                }
             }
 
             // Loji: faint CRT scanlines over the card.
