@@ -16,7 +16,7 @@ info      = "#b4b4b4"  # links (they are underlined too)
 warn      = "#f0f0f0"
 error     = "#ff6a4a"  # brighter shu
 ok        = "#c4c4c4"
-label     = "#c8c8c8"  # borders, panel labels, bars, channel names
+label     = "#dcdcdc"  # borders, panel labels, bars, channel names
 signal    = "#d9482b"  # shu, the only colour: active workspace, mention badges, hot temperatures
 hover     = "#6a6a6a"  # buttons under the mouse
 
@@ -34,9 +34,9 @@ ansi = [
 ]
 
 [fonts]
-mono    = "Sarasa Mono J"        # Japanese is exactly two cells wide, so ASCII art lines up
+mono    = "Sarasa Term J"        # Japanese is exactly two cells wide; kitty can't see "Sarasa Mono J"
 title   = "Noto Serif CJK JP"    # mincho, from noto-fonts-cjk
-label   = "Sarasa Mono J"
+label   = "Sarasa Term J"
 cjk     = "Noto Serif CJK JP"
 
 [cursor]
@@ -53,6 +53,7 @@ terminal_font_size = 11.0
 blur               = false
 rounding           = 0      # square, like a text grid
 glow               = 0
+channel_opacity    = 1.0    # Discord channels at full brightness; unread ones are white and bold
 
 [wallpaper]
 default = "great-wave-original-1920x1080.png"  # put it in themes/ascii/wallpapers/
