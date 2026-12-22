@@ -27,6 +27,12 @@ name     = "cursor"
 needs    = "hyprctl"
 reload   = "hyprctl setcursor {{cursor.theme}} {{cursor.size}} >/dev/null; gsettings set org.gnome.desktop.interface cursor-theme '{{cursor.theme}}' 2>/dev/null; true"
 
+# Icon theme for GTK apps (Thunar etc.). Folder colours are set once with papirus-folders.
+[[app]]
+name     = "icons"
+needs    = "gsettings"
+reload   = "gsettings set org.gnome.desktop.interface icon-theme '{{icons.theme}}' 2>/dev/null; true"
+
 [[app]]
 name     = "waybar"
 template = "waybar.css"

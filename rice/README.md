@@ -44,6 +44,8 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
   picture (`type = "kitty-direct"`, needs `width`/`height` in cells). Picture files go in `themes/<id>/fetch/`
   and are gitignored, since they're often fan art: copy them in by hand on a new PC. fish runs fastfetch with the
   generated config at shell start.
+- **Icons**: `[icons] theme` is set with gsettings on every switch. Papirus folder colours are system-wide, so
+  set them once: `sudo papirus-folders -C red --theme Papirus-Dark`.
 - **Vesktop**: turn on `rice.css` once in Settings > Themes (and empty QuickCSS so the old theme doesn't fight it).
 
 ## Selectors (Quickshell)

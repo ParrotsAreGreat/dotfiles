@@ -23,6 +23,14 @@ pub struct Theme {
     pub style: Style,
     pub wallpaper: Wallpaper,
     pub fetch: Fetch,
+    pub icons: Icons,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Icons {
+    /// Icon theme folder name, as in /usr/share/icons (e.g. "Papirus-Dark").
+    pub theme: String,
 }
 
 /// The fastfetch logo: text art with $1 colour slots, or a real picture.
@@ -189,6 +197,7 @@ impl Theme {
         }
         v.insert("cursor.theme".into(), self.cursor.theme.clone());
         v.insert("cursor.size".into(), self.cursor.size.to_string());
+        v.insert("icons.theme".into(), self.icons.theme.clone());
         let st = &self.style;
         v.insert("style.terminal_opacity".into(), st.terminal_opacity.to_string());
         v.insert("style.terminal_font_size".into(), st.terminal_font_size.to_string());
