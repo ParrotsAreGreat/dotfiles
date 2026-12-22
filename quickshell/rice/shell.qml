@@ -80,6 +80,7 @@ ShellRoot {
     SystemMonitor { id: monitor }
     Glitch { id: glitchFx }
     MusicPopup { id: musicPopup }
+    LockScreen { id: lockScreen }
 
     IpcHandler {
         target: "rice"
@@ -90,6 +91,8 @@ ShellRoot {
         function sysmon(): void { monitor.toggle() }
         // Super+P: the music pop-down.
         function music(): void { musicPopup.toggle() }
+        // Super+L: lock the screen.
+        function lock(): void { lockScreen.lock() }
         // `rice apply` calls this so open panels recolour right away.
         function reloadTheme(): void { Theme.reload() }
         // Plays the switch glitch by hand, for testing.
