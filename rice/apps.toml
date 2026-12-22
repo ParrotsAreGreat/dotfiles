@@ -40,6 +40,14 @@ target   = "~/.config/waybar/rice.css"
 needs    = "waybar"
 reload   = "pkill -USR2 -x waybar || true"
 
+# Logo and workspace names (config.jsonc includes this). The css app above reloads Waybar.
+[[app]]
+name     = "waybar-modules"
+template = "waybar.jsonc"
+target   = "~/.config/waybar/rice.jsonc"
+needs    = "waybar"
+reload   = "pkill -USR2 -x waybar || true"
+
 [[app]]
 name     = "swaync"
 template = "swaync.css"

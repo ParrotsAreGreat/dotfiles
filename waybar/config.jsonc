@@ -1,4 +1,4 @@
-// Waybar config: Ink & Sakura
+// Waybar config. Logo and workspace names come from the theme (rice.jsonc).
 {
   "layer": "top",
   "position": "top",
@@ -8,24 +8,12 @@
   "margin-right": 10,
   "spacing": 6,
 
-  "modules-left": ["custom/griffin", "hyprland/workspaces"],
+  // Per-theme logo + workspace names, written by `rice apply`.
+  "include": ["~/.config/waybar/rice.jsonc"],
+
+  "modules-left": ["custom/logo", "hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "pulseaudio", "network", "custom/notification"],
-
-  "custom/griffin": {
-    "format": "✿",
-    "tooltip": false,
-    "on-click": "rofi -show drun"
-  },
-
-  "hyprland/workspaces": {
-    "format": "{icon}",
-    "format-icons": {
-      "1": "網", "2": "学", "3": "遊", "4": "飾", "5": "空",
-      "6": "話", "7": "音", "8": "移", "9": "九", "10": "十"
-    },
-    "on-click": "activate"
-  },
+  "modules-right": ["custom/music", "tray", "pulseaudio", "custom/notification"],
 
   "clock": {
     "format": "{:%a %d %b  ·  %H:%M}",
@@ -42,6 +30,13 @@
   "on-click": "playerctl play-pause"
 },
 
+  // Drops the Quickshell music pop-down (same as Super+P).
+  "custom/music": {
+    "format": "♫",
+    "tooltip-format": "Music",
+    "on-click": "qs -c rice ipc call rice music"
+  },
+
   "tray": { "spacing": 8, "icon-size": 16 },
 
   "pulseaudio": {
@@ -50,14 +45,6 @@
     "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
     "on-click": "pavucontrol",
     "scroll-step": 5
-  },
-
-  "network": {
-    "interval": 2,
-    "format-ethernet": "󰈀 {bandwidthDownBytes} 󰁅 {bandwidthUpBytes} 󰁝",
-    "format-wifi": "󰖩 {bandwidthDownBytes} 󰁅 {bandwidthUpBytes} 󰁝",
-    "format-disconnected": "󰖪",
-    "tooltip-format": "{essid}  {signalStrength}%  {ipaddr}"
   },
 
   "cpu": { "format": "󰻠 {usage}%", "interval": 5 },

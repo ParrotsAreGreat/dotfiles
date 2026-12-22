@@ -63,3 +63,10 @@ type   = "kitty-direct"  # a real picture, kitty only
 color  = "#d42a2a"
 width  = 30              # cells; tweak these two if she looks squashed
 height = 16
+
+[bar]
+logo       = "☭"        # U+262D, plain text symbol
+logo_color = "#d42a2a"
+# Simplified Chinese, same meanings as Ink & Sakura's kanji:
+# web, study, play, rice, empty, talk, music, move, 9, 10
+workspaces = ["网", "学", "游", "饰", "空", "话", "音", "移", "九", "十"]
