@@ -40,5 +40,5 @@ hl.config({
 
 hl.on("hyprland.start", function()
     -- @USER@ is replaced with your user name by install.sh.
-    hl.exec_cmd([[sh -c 'XDG_CACHE_HOME=/tmp/rice-greeter-cache RICE_GREETER_USER=@USER@ qs -p /etc/greetd/rice-greeter/shell.qml; hyprctl dispatch "hl.dsp.exit()"']])
+    hl.exec_cmd([[sh -c 'RICE_GREETER_USER=@USER@ qs -p /etc/greetd/rice-greeter/shell.qml; hyprctl dispatch "hl.dsp.exit()"']])
 end)
