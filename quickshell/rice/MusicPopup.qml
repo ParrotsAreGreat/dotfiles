@@ -107,8 +107,8 @@ Scope {
                         height: Math.max(2, v * 90)
                         anchors.bottom: parent.bottom
                         radius: 1
-                        color: v > 0.8 ? Theme.highlight : Theme.accent
-                        opacity: 0.35 + 0.5 * v
+                        color: Theme.accent
+                        opacity: 0.4 + 0.6 * v   // louder = brighter, same colour
                     }
                 }
             }
