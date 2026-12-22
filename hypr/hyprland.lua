@@ -262,6 +262,7 @@ hl.config({
 
 hl.config({
     misc = {
+        allow_session_lock_restore = true, -- lets Quickshell take the lock back if it crashed while locked
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
     },
@@ -358,6 +359,8 @@ hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs -c rice ipc call rice the
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs -c rice ipc call rice wallpapers"))
 -- System monitor on the side screen (quickshell/rice/SystemMonitor.qml)
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs -c rice ipc call rice sysmon"))
+-- Lock screen (quickshell/rice/LockScreen.qml)
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs -c rice ipc call rice lock"))
 -- Music pop-down (quickshell/rice/MusicPopup.qml)
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs -c rice ipc call rice music"))
 

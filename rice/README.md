@@ -63,6 +63,8 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
   `/var/lib/rice-greeter/theme.json` and copies the wallpaper there. Steps in `greeter/README.md`.
 - **Super+P**: music pop-down (`MusicPopup.qml`): cover, title, seek bar, controls, and a cava visualizer
   (`quickshell/rice/cava.conf`) drawn in the theme's colours. Spotify is picked first. Esc closes it.
+- **Super+L**: lock screen (`LockScreen.qml`), same look as the login screen. If Quickshell crashes while
+  locked: Ctrl+Alt+F3, log in, `WAYLAND_DISPLAY=wayland-1 qs -c rice -d`, `qs -c rice ipc call rice lock`, back with Ctrl+Alt+F1, unlock.
 - **Switch glitch**: switching to a theme with `crt = true` plays a short CRT glitch (`Glitch.qml`).
   Try it with `qs -c rice ipc call rice glitch`.
 
