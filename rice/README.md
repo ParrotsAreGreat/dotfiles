@@ -93,8 +93,9 @@ They only show choices and then call `rice apply` or `rice wallpaper`. Needs
 
 ## RAM lights
 
-`palette.light` (defaults to the accent) is the colour for the Kingston Fury DDR5 sticks, set
-through OpenRGB on every switch and at login. One-time setup, so the lights stay reachable after a
+The Kingston Fury DDR5 sticks fade between `palette.light` (defaults to the accent) and
+`palette.light2` (defaults to `light`, so one steady colour). OpenRGB sets this on every switch
+and at login. One-time setup, so the lights stay reachable after a
 reboot:
 
     sudo pacman -S --needed openrgb i2c-tools

@@ -97,7 +97,7 @@ hl.exec_cmd("hyprctl setcursor " .. rice.cursor_theme .. " " .. rice.cursor_size
 -- eww/ stays in dotfiles for now; to bring it back, uncomment the next line.
 -- hl.exec_cmd("eww open reactor-side")
 hl.exec_cmd("qs -c rice")  -- theme/wallpaper selectors (quickshell/rice)
-hl.exec_cmd("sh ~/.local/state/rice/ram-light.sh")  -- RAM lights in the theme's colour (OpenRGB)
+hl.exec_cmd("sh ~/.local/state/rice/ram-light.sh")  -- RAM lights in the theme's colours (OpenRGB)
 end)
 
 

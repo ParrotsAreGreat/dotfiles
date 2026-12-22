@@ -17,6 +17,7 @@ warn      = "#e8d0d0"  # pale star white
 error     = "#ff4a4a"  # brightest red, always paired with a symbol
 ok        = "#a39bff"
 light     = "#ff0000"  # RAM lights: pure red; the softer accent looks pink on LEDs
+light2    = "#000000"  # they fade to black (off) and back
 
 [terminal]
 foreground = "#e6b8b8"
