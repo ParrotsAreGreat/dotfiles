@@ -129,3 +129,12 @@ target   = "~/.local/state/rice/quickshell.json"
 needs    = "qs"
 reload   = "qs -c rice ipc call rice reloadTheme >/dev/null 2>&1 || true"
 mkdir    = true
+
+# btop reads ~/.config/btop/themes/rice.theme (btop.conf: color_theme = "rice").
+[[app]]
+name     = "btop"
+template = "btop.theme"
+target   = "~/.config/btop/themes/rice.theme"
+needs    = "btop"
+reload   = "true"   # btop loads its theme at start; reopen it after a switch
+mkdir    = true
