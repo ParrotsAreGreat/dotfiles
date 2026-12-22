@@ -141,7 +141,10 @@ ShellRoot {
         onTriggered: {
             const env = ["XDG_SESSION_TYPE=wayland"]
             if (root.session.desktop) env.push("XDG_CURRENT_DESKTOP=" + root.session.desktop)
-            Greetd.launch(["sh", "-c", "exec " + root.session.exec], env)
+            // greetd joins the command words with spaces and runs them through
+            // a shell (after sourcing /etc/profile), so pass the Exec line as one
+            // string. Wrapping it in `sh -c` breaks: the words get split again.
+            Greetd.launch([root.session.exec], env)
         }
     }
 
