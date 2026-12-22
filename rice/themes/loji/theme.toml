@@ -67,6 +67,7 @@ height = 16
 [bar]
 logo       = "☭"        # U+262D, plain text symbol
 logo_color = "#d42a2a"
-# Simplified Chinese, same meanings as Ink & Sakura's kanji:
-# web, study, play, rice, empty, talk, music, move, 9, 10
-workspaces = ["网", "学", "游", "饰", "空", "话", "音", "移", "九", "十"]
+# Revolutionary words that still hint at each workspace's use:
+# news (web), study, battle (games), build (rice), star, council (chat),
+# song (music), march (as in 长征), advance, victory
+workspaces = ["报", "学", "战", "造", "星", "议", "歌", "征", "进", "胜"]
