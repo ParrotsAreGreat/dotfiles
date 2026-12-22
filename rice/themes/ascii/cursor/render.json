@@ -1,0 +1,36 @@
+{
+  "Bibata-Modern-ASCII": {
+    "dir": "svg/modern",
+    "out": "bitmaps/Bibata-Modern-ASCII",
+    "colors": [
+      {
+        "match": "#00FF00",
+        "replace": "#000000"
+      },
+      {
+        "match": "#0000FF",
+        "replace": "#FFFFFF"
+      },
+      {
+        "match": "#FF0000",
+        "replace": "#000000"
+      },
+      {
+        "match": "#F05024",
+        "replace": "#FFFFFF"
+      },
+      {
+        "match": "#FCB813",
+        "replace": "#6A6A6A"
+      },
+      {
+        "match": "#7EBA41",
+        "replace": "#FFFFFF"
+      },
+      {
+        "match": "#32A0DA",
+        "replace": "#6A6A6A"
+      }
+    ]
+  }
+}

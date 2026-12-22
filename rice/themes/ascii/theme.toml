@@ -42,7 +42,7 @@ label   = "Sarasa Term J"
 cjk     = "Noto Serif CJK JP"
 
 [cursor]
-theme = "Bibata-Modern-Loji"  # black with a red outline; reused until this theme gets its own
+theme = "Bibata-Modern-ASCII"  # black with a white outline; recipe in cursor/
 size  = 24
 
 [icons]
