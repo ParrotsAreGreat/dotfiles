@@ -16,9 +16,16 @@ fn default_channel_opacity() -> f32 {
 }
 
 /// Roles a theme may leave out, and the role each one copies when it does.
-/// label: borders, panel labels, bars, channel names. signal: active workspace, mention
-/// badges, hot temperatures. hover: buttons under the mouse.
-const OPTIONAL_ROLES: [(&str, &str); 3] = [("label", "accent"), ("signal", "accent"), ("hover", "error")];
+/// label: borders, panel labels, bars, channel names. signal: mention badges, hot
+/// temperatures. active and on_active: the current workspace and its text. hover: buttons
+/// under the mouse.
+const OPTIONAL_ROLES: [(&str, &str); 5] = [
+    ("label", "accent"),
+    ("signal", "accent"),
+    ("active", "accent"),
+    ("on_active", "text"),
+    ("hover", "error"),
+];
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]

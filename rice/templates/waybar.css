@@ -8,7 +8,8 @@
 @define-color paper    {{palette.text}};
 @define-color crimson  {{palette.accent}};
 @define-color label    {{palette.label}};
-@define-color signal   {{palette.signal}};
+@define-color active    {{palette.active}};
+@define-color on_active {{palette.on_active}};
 @define-color sakura   {{palette.highlight}};
 @define-color gold     {{palette.warn}};
 @define-color indigo   {{palette.info}};

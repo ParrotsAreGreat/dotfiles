@@ -53,8 +53,8 @@ window#waybar {
 }
 
 #workspaces button.active {
-  background: @signal;
-  color: @paper;
+  background: @active;
+  color: @on_active;
 }
 
 #workspaces button.urgent {
