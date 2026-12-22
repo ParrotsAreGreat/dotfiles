@@ -358,6 +358,8 @@ hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs -c rice ipc call rice the
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs -c rice ipc call rice wallpapers"))
 -- System monitor on the side screen (quickshell/rice/SystemMonitor.qml)
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs -c rice ipc call rice sysmon"))
+-- Music pop-down (quickshell/rice/MusicPopup.qml)
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("qs -c rice ipc call rice music"))
 
 -- Clipboard history
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
