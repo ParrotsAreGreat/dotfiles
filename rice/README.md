@@ -59,6 +59,8 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
 
 - **Super+I**: system monitor on the side screen (`SystemMonitor.qml`). Numbers come from
   `sakura-reactor`, which only runs while the panel is open. Open/closed is kept in `~/.local/state/rice/sysmon`.
+- **Login screen**: `greeter/` (greetd + Hyprland + Quickshell). Once installed, `rice apply` also writes
+  `/var/lib/rice-greeter/theme.json` and copies the wallpaper there. Steps in `greeter/README.md`.
 - **Switch glitch**: switching to a theme with `crt = true` plays a short CRT glitch (`Glitch.qml`).
   Try it with `qs -c rice ipc call rice glitch`.
 
