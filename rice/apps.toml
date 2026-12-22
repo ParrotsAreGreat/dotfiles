@@ -162,3 +162,13 @@ target   = "~/.config/btop/themes/rice.theme"
 needs    = "btop"
 reload   = "true"   # btop loads its theme at start; reopen it after a switch
 mkdir    = true
+
+# RAM lights. OpenRGB takes a few seconds, so it runs in the background and a
+# switch doesn't wait for it. Needs the one-time setup in rice/README.md.
+[[app]]
+name     = "ram-light"
+template = "ram-light.sh"
+target   = "~/.local/state/rice/ram-light.sh"
+needs    = "openrgb"
+reload   = "sh ~/.local/state/rice/ram-light.sh >/dev/null 2>&1 </dev/null &"
+mkdir    = true

@@ -21,6 +21,7 @@ signal    = "#d9482b"  # shu, the only colour: mention badges, hot temperatures
 active    = "#ffffff"  # current workspace
 on_active = "#050505"  # its number
 hover     = "#6a6a6a"  # buttons under the mouse
+light     = "#ffffff"  # RAM lights: white
 
 [terminal]
 foreground = "#d0d0d0"

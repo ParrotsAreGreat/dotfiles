@@ -16,6 +16,7 @@ info      = "#6f63ff"  # the one second hue: GIF chromatic fringe
 warn      = "#e8d0d0"  # pale star white
 error     = "#ff4a4a"  # brightest red, always paired with a symbol
 ok        = "#a39bff"
+light     = "#ff0000"  # RAM lights: pure red; the softer accent looks pink on LEDs
 
 [terminal]
 foreground = "#e6b8b8"
