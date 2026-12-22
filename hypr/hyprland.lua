@@ -354,6 +354,8 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprscreenshot --action copy
 -- Rice selectors (Quickshell): T = theme strip, W = wallpaper carousel. Same key again closes.
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs -c rice ipc call rice themes"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs -c rice ipc call rice wallpapers"))
+-- System monitor on the side screen (quickshell/rice/SystemMonitor.qml)
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs -c rice ipc call rice sysmon"))
 
 -- Clipboard history
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
