@@ -64,4 +64,6 @@ Singleton {
     readonly property int rounding: json.style.rounding ?? 12
     // Scanlines and the switch glitch (Loji).
     readonly property bool crt: json.style.crt ?? false
+    // Falling kana at the bottom of the system panel (ASCII).
+    readonly property bool kanaRain: json.style.kana_rain ?? false
 }

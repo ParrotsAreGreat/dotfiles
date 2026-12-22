@@ -55,6 +55,7 @@ terminal_font_size = 11.0
 blur               = false
 rounding           = 0      # square, like a text grid
 glow               = 0
+kana_rain          = true   # falling kana at the bottom of the system panel
 channel_opacity    = 1.0    # Discord channels at full brightness; unread ones are white and bold
 
 [wallpaper]
