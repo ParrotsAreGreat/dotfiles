@@ -127,12 +127,14 @@ nav[aria-label="Servers sidebar"],
 }
 
 /* ---------- Channel list ---------- */
+/* :is(...) means "a class that is exactly name_". A plain *="name_" also matches username_,
+   which painted over the role colours of people in voice channels. */
 /* Read channels: the accent, dimmed a bit so unread ones pop. */
-[class*="containerDefault_"] [class*="name_"] {
+[class*="containerDefault_"] :is([class^="name_"], [class*=" name_"]) {
   color: rgba({{palette.label|rgb}}, {{style.channel_opacity}}) !important;
 }
 /* Unread channels: bright, bold, with an accent bar on the left. */
-[class*="modeUnread_"] [class*="name_"] {
+[class*="modeUnread_"] :is([class^="name_"], [class*=" name_"]) {
   color: var(--is-sakura) !important;
   font-weight: 700 !important;
 }
@@ -141,12 +143,12 @@ nav[aria-label="Servers sidebar"],
   width: 4px !important;
 }
 /* The channel you're in. */
-[class*="modeSelected_"] [class*="name_"] {
+[class*="modeSelected_"] :is([class^="name_"], [class*=" name_"]) {
   color: var(--is-text) !important;
   font-weight: 600 !important;
 }
 /* Muted channels fade out. */
-[class*="modeMuted_"] [class*="name_"] {
+[class*="modeMuted_"] :is([class^="name_"], [class*=" name_"]) {
   color: var(--is-text-faint) !important;
   font-weight: 400 !important;
 }
@@ -219,7 +221,7 @@ h3[class*="name_"] {
   text-shadow: 0 0 calc(var(--is-glow) * 0.6) rgba({{palette.accent|rgb}}, 0.5) !important;
 }
 /* Unread channels: bright neon tube, pale core and a wide red glow. */
-[class*="modeUnread_"] [class*="name_"] {
+[class*="modeUnread_"] :is([class^="name_"], [class*=" name_"]) {
   color: {{palette.highlight}} !important;
   font-weight: 700 !important;
   text-shadow:
@@ -229,7 +231,7 @@ h3[class*="name_"] {
     0 0 calc(var(--is-glow) * 3.5) rgba({{palette.accent|rgb}}, 0.5) !important;
 }
 /* The channel or DM you're in: full accent with a soft glow. */
-[class*="modeSelected_"] [class*="name_"],
+[class*="modeSelected_"] :is([class^="name_"], [class*=" name_"]),
 [class*="privateChannels_"] [class*="selected_"] [class*="name_"],
 [class*="privateChannels_"] [class*="selected_"] [class*="name_"] * {
   color: {{palette.label}} !important;
