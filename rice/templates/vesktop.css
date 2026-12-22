@@ -150,6 +150,25 @@ nav[aria-label="Servers sidebar"],
   color: var(--is-text-faint) !important;
   font-weight: 400 !important;
 }
+/* Direct messages list: same idea as channels. */
+[class*="privateChannels_"] [class*="name_"],
+[class*="privateChannels_"] [class*="name_"] * {
+  color: var(--is-crimson) !important;
+  opacity: 1 !important;
+}
+[class*="privateChannels_"] [class*="subText_"],
+[class*="privateChannels_"] [class*="subtext_"] {
+  color: rgba({{palette.text|rgb}}, 0.7) !important;
+  opacity: 1 !important;
+}
+/* The open DM, and DMs you hover. */
+[class*="privateChannels_"] [class*="selected_"] [class*="name_"],
+[class*="privateChannels_"] [class*="selected_"] [class*="name_"] *,
+[class*="privateChannels_"] [class*="interactive_"]:hover [class*="name_"] {
+  color: var(--is-sakura) !important;
+  font-weight: 600 !important;
+}
+
 /* Category headers */
 h2[class*="name_"],
 h3[class*="name_"] {
