@@ -1,0 +1,9 @@
+# /etc/greetd/config.toml, installed by greeter/install.sh.
+# The login screen is Hyprland + the Quickshell greeter, run as `greeter`.
+
+[terminal]
+vt = 1
+
+[default_session]
+command = "@HYPRLAND@ --config /etc/greetd/rice-greeter/hyprland.lua"
+user = "greeter"

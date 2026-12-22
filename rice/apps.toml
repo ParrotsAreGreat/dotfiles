@@ -136,6 +136,16 @@ needs    = "qs"
 reload   = "qs -c rice ipc call rice reloadTheme >/dev/null 2>&1 || true"
 mkdir    = true
 
+# The login screen (greeter/) reads its colours from here. The folder only
+# exists after greeter/install.sh, so before that this app is skipped.
+# The wallpaper is copied there by the engine itself.
+[[app]]
+name     = "greeter"
+template = "quickshell.json"
+target   = "/var/lib/rice-greeter/theme.json"
+needs    = "greetd"
+reload   = "true"
+
 # btop reads ~/.config/btop/themes/rice.theme (btop.conf: color_theme = "rice").
 [[app]]
 name     = "btop"

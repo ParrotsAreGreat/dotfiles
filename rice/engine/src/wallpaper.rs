@@ -72,6 +72,7 @@ pub fn show(p: &Paths, path: &Path) {
     if let Err(e) = std::os::unix::fs::symlink(path, &link) {
         println!("  warning: couldn't update {}: {e}", link.display());
     }
+    copy_to_greeter(path);
     if !on_path("awww") {
         println!("  skip  wallpaper awww isn't installed");
         return;
@@ -86,5 +87,26 @@ pub fn show(p: &Paths, path: &Path) {
         println!("  ok    wallpaper {}", path.file_name().unwrap_or_default().to_string_lossy());
     } else {
         println!("  warning: awww couldn't show {} (is awww-daemon running?)", path.display());
+    }
+}
+
+/// The login screen runs as the `greeter` user, who can't read ~/, so it gets
+/// its own copy of the wallpaper in /var/lib/rice-greeter (made by
+/// greeter/install.sh). No folder means no greeter yet: do nothing.
+fn copy_to_greeter(path: &Path) {
+    let dir = std::env::var_os("RICE_GREETER_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| "/var/lib/rice-greeter".into());
+    if !dir.is_dir() {
+        return;
+    }
+    let tmp = dir.join(".wallpaper.tmp");
+    let done = std::fs::copy(path, &tmp).and_then(|_| std::fs::rename(&tmp, dir.join("wallpaper")));
+    match done {
+        Ok(()) => println!("  ok    greeter wallpaper"),
+        Err(e) => {
+            let _ = std::fs::remove_file(&tmp);
+            println!("  warning: couldn't copy the wallpaper to {}: {e}", dir.display());
+        }
     }
 }
