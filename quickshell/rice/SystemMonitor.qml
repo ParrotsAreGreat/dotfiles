@@ -167,7 +167,7 @@ Scope {
         spacing: 4
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "[ " + label + " ]"; color: Theme.muted; font.family: Theme.fontLabel; font.pixelSize: 13 }
+            Text { text: "[ " + label + " ]"; color: Theme.accent; font.family: Theme.fontLabel; font.pixelSize: 15; font.weight: Font.Black; font.letterSpacing: 1 }
             Item { Layout.fillWidth: true }
             Text { text: detail; color: Theme.text; font.family: Theme.fontMono; font.pixelSize: 13 }
         }
@@ -198,7 +198,7 @@ Scope {
         Column {
             anchors.centerIn: parent
             spacing: 4
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: "[ " + label + " ]"; color: Theme.muted; font.family: Theme.fontLabel; font.pixelSize: 12 }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: "[ " + label + " ]"; color: Theme.accent; font.family: Theme.fontLabel; font.pixelSize: 14; font.weight: Font.Black; font.letterSpacing: 1 }
             Text { anchors.horizontalCenter: parent.horizontalCenter; text: value; color: Theme.highlight; font.family: Theme.fontMono; font.pixelSize: 20; font.bold: true }
         }
     }
@@ -208,7 +208,7 @@ Scope {
         property var lines: []
         Layout.fillWidth: true
         spacing: 2
-        Text { text: "[ " + label + " ]"; color: Theme.muted; font.family: Theme.fontLabel; font.pixelSize: 13 }
+        Text { text: "[ " + label + " ]"; color: Theme.accent; font.family: Theme.fontLabel; font.pixelSize: 15; font.weight: Font.Black; font.letterSpacing: 1 }
         Repeater {
             model: lines
             Text { required property string modelData; text: modelData; color: Theme.text; font.family: Theme.fontMono; font.pixelSize: 13 }
