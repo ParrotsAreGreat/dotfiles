@@ -1,0 +1,36 @@
+{
+  "Bibata-Modern-Loji": {
+    "dir": "svg/modern",
+    "out": "bitmaps/Bibata-Modern-Loji",
+    "colors": [
+      {
+        "match": "#00FF00",
+        "replace": "#050101"
+      },
+      {
+        "match": "#0000FF",
+        "replace": "#D42A2A"
+      },
+      {
+        "match": "#FF0000",
+        "replace": "#050101"
+      },
+      {
+        "match": "#F05024",
+        "replace": "#D42A2A"
+      },
+      {
+        "match": "#FCB813",
+        "replace": "#8A1F1F"
+      },
+      {
+        "match": "#7EBA41",
+        "replace": "#D42A2A"
+      },
+      {
+        "match": "#32A0DA",
+        "replace": "#8A1F1F"
+      }
+    ]
+  }
+}
