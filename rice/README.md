@@ -93,7 +93,7 @@ They only show choices and then call `rice apply` or `rice wallpaper`. Needs
 
 ## RAM lights
 
-The Kingston Fury DDR5 sticks fade between `palette.light` (defaults to the accent) and
+The Kingston Fury DDR5 sticks show a wave of `palette.light` (defaults to the accent) over
 `palette.light2` (defaults to `light`, so one steady colour). OpenRGB sets this on every switch
 and at login. One-time setup, so the lights stay reachable after a
 reboot:

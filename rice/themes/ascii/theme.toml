@@ -22,7 +22,7 @@ active    = "#ffffff"  # current workspace
 on_active = "#050505"  # its number
 hover     = "#6a6a6a"  # buttons under the mouse
 light     = "#ffffff"  # RAM lights: white
-light2    = "#000000"  # and they fade to black (off) and back
+light2    = "#000000"  # the wave runs over black (off)
 
 [terminal]
 foreground = "#d0d0d0"

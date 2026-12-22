@@ -16,7 +16,7 @@ warn      = "#d4a45e"  # gold
 error     = "#c95c62"
 ok        = "#82a8a2"  # teal
 light     = "#ff1530"  # RAM lights: crimson, stronger than the accent because LEDs wash colours out
-light2    = "#ff6080"  # they fade to sakura pink and back
+light2    = "#ff6080"  # the wave runs over sakura pink
 
 [terminal]
 foreground = "#f3e4dc"

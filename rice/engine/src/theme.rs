@@ -18,7 +18,7 @@ fn default_channel_opacity() -> f32 {
 /// Roles a theme may leave out, and the role each one copies when it does.
 /// label: borders, panel labels, bars, channel names. signal: mention badges, hot
 /// temperatures. active and on_active: the current workspace and its text. hover: buttons
-/// under the mouse. light and light2: the two colours the RGB lights in the PC fade between,
+/// under the mouse. light and light2: the two colours of the wave on the RGB lights in the PC,
 /// stronger than on a screen. Leave light2 out for one steady colour.
 const OPTIONAL_ROLES: [(&str, &str); 7] = [
     ("label", "accent"),
