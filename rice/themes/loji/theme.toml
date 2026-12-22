@@ -38,7 +38,7 @@ label   = "Doto"
 cjk     = "Noto Sans CJK SC"  # from noto-fonts-cjk; use its Black weight for hanzi
 
 [cursor]
-theme = "catppuccin-mocha-red-cursors"  # until the Bibata Loji build exists (M7)
+theme = "Bibata-Modern-Loji"  # own build, recipe in themes/loji/cursor/
 size  = 24
 
 [icons]
