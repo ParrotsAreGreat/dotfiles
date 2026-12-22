@@ -209,3 +209,27 @@ a[class*="anchor_"] {
   --button-filled-brand-background-active: {{palette.accent}} !important;
   --button-filled-brand-text: {{palette.text}} !important;
 }
+
+/* ---------- Neon glow (like the Loji inspo) ---------- */
+/* Strength lives here; set --is-glow to 0px to turn it off. */
+:root { --is-glow: 6px; }
+[class*="containerDefault_"] [class*="name_"],
+[class*="privateChannels_"] [class*="name_"],
+h2[class*="name_"],
+h3[class*="name_"],
+[class*="title_"] h1,
+[class*="titleWrapper_"] h1 {
+  text-shadow:
+    0 0 calc(var(--is-glow) * 0.5) rgba({{palette.accent|rgb}}, 0.9),
+    0 0 var(--is-glow) rgba({{palette.accent|rgb}}, 0.6),
+    0 0 calc(var(--is-glow) * 2) rgba({{palette.accent|rgb}}, 0.35) !important;
+}
+/* Unread and open channels glow pale, like the hot core of a neon tube. */
+[class*="modeUnread_"] [class*="name_"],
+[class*="modeSelected_"] [class*="name_"],
+[class*="privateChannels_"] [class*="selected_"] [class*="name_"] {
+  text-shadow:
+    0 0 calc(var(--is-glow) * 0.5) rgba({{palette.highlight|rgb}}, 0.8),
+    0 0 var(--is-glow) rgba({{palette.accent|rgb}}, 0.9),
+    0 0 calc(var(--is-glow) * 2.5) rgba({{palette.accent|rgb}}, 0.6) !important;
+}
