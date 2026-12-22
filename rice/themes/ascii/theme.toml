@@ -53,7 +53,7 @@ rounding           = 0      # square, like a text grid
 glow               = 0
 
 [wallpaper]
-default = "ascii-great-wave-1920x1080.png"  # put it in themes/ascii/wallpapers/
+default = "great-wave-original-1920x1080.png"  # put it in themes/ascii/wallpapers/
 
 [fetch]
 logo  = "wave.txt"
