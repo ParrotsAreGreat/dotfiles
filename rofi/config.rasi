@@ -19,7 +19,7 @@ window {
     width: 520px;
     background-color: @base;
     border: 2px;
-    border-color: @crimson;
+    border-color: @label;
     border-radius: 14px;
     padding: 16px;
 }

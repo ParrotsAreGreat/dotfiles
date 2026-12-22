@@ -136,7 +136,7 @@ ShellRoot {
             id: wallpaperCarousel
             WallpaperCarousel {
                 wallpapers: root.wallpapers
-                accent: Theme.accent
+                accent: Theme.label
                 textColor: Theme.text
                 onPicked: name => root.applyWallpaper(name)
                 onCancelled: root.close()

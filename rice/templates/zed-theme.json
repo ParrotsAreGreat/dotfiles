@@ -26,7 +26,7 @@
       "tab.inactive_background": "#00000000",
       "border": "{{palette.raised}}",
       "border.variant": "{{palette.surface}}",
-      "border.focused": "{{palette.accent}}",
+      "border.focused": "{{palette.label}}",
       "text": "{{palette.text}}",
       "text.muted": "{{ansi.7}}",
       "text.placeholder": "{{palette.muted}}",
@@ -64,7 +64,7 @@
       "terminal.ansi.bright_magenta": "{{ansi.13}}",
       "terminal.ansi.bright_cyan": "{{ansi.14}}",
       "terminal.ansi.bright_white": "{{ansi.15}}",
-      "players": [{ "cursor": "{{palette.highlight}}", "selection": "{{palette.accent}}40", "background": "{{palette.highlight}}" }],
+      "players": [{ "cursor": "{{palette.highlight}}", "selection": "{{palette.label}}40", "background": "{{palette.highlight}}" }],
       "syntax": {
         "keyword": { "color": "{{palette.label}}", "font_weight": 600 },
         "function": { "color": "{{palette.highlight}}" },

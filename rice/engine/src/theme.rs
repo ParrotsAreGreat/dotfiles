@@ -11,6 +11,11 @@ pub const ROLES: [&str; 12] = [
     "warn", "error", "ok",
 ];
 
+/// Roles a theme may leave out, and the role each one copies when it does.
+/// label: borders, panel labels, bars, channel names. signal: active workspace, mention
+/// badges, hot temperatures. hover: buttons under the mouse.
+const OPTIONAL_ROLES: [(&str, &str); 3] = [("label", "accent"), ("signal", "accent"), ("hover", "error")];
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Theme {
@@ -149,7 +154,7 @@ impl Theme {
             }
         }
         for key in self.palette.keys() {
-            if !ROLES.contains(&key.as_str()) && key != "label" {
+            if !ROLES.contains(&key.as_str()) && !OPTIONAL_ROLES.iter().any(|(r, _)| r == key) {
                 problems.push(format!("palette.{key} is not a known role ({})", ROLES.join(", ")));
             }
         }
@@ -193,8 +198,10 @@ impl Theme {
         if f.kind.starts_with("kitty") && (f.width.is_none() || f.height.is_none()) {
             problems.push("fetch.width and fetch.height are needed for a picture logo".into());
         }
-        if let Some(v) = self.palette.get("label").filter(|v| !is_hex(v)) {
-            problems.push(format!("palette.label = \"{v}\" is not #rrggbb"));
+        for (role, _) in OPTIONAL_ROLES {
+            if let Some(v) = self.palette.get(role).filter(|v| !is_hex(v)) {
+                problems.push(format!("palette.{role} = \"{v}\" is not #rrggbb"));
+            }
         }
         if self.bar.workspaces.len() != 10 {
             problems.push(format!("bar.workspaces needs 10 names, has {}", self.bar.workspaces.len()));
@@ -214,10 +221,10 @@ impl Theme {
         for (k, c) in &self.palette {
             v.insert(format!("palette.{k}"), c.clone());
         }
-        // Optional role: panel labels, bars and channel names. Same as the accent unless
-        // a theme wants to keep its accent for focus and alerts only.
-        if !v.contains_key("palette.label") {
-            v.insert("palette.label".into(), self.palette.get("accent").cloned().unwrap_or_default());
+        for (role, fallback) in OPTIONAL_ROLES {
+            if !self.palette.contains_key(role) {
+                v.insert(format!("palette.{role}"), self.palette.get(fallback).cloned().unwrap_or_default());
+            }
         }
         let t = &self.terminal;
         for (k, c) in [

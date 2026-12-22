@@ -1,5 +1,5 @@
 # ASCII: dark Japanese ASCII art. White and grey ink on black, plus one hue.
-# The vermilion (shu, like a hanko stamp) is only for focus, the active workspace and alerts.
+# The vermilion (shu, like a hanko stamp) is only for the active workspace, mentions and alerts.
 name = "ASCII"
 mode = "dark"
 
@@ -7,7 +7,7 @@ mode = "dark"
 bg        = "#050505"
 surface   = "#0f0f0f"
 raised    = "#242424"
-accent    = "#d9482b"  # shu, the only colour
+accent    = "#5a5a5a"  # grey fill behind text: buttons, selected rows, prompt name
 accent2   = "#8a8a8a"
 highlight = "#ffffff"
 text      = "#d0d0d0"
@@ -16,12 +16,14 @@ info      = "#b4b4b4"  # links (they are underlined too)
 warn      = "#f0f0f0"
 error     = "#ff6a4a"  # brighter shu
 ok        = "#c4c4c4"
-label     = "#c8c8c8"  # panel labels, bars, channel names: grey here instead of the accent
+label     = "#c8c8c8"  # borders, panel labels, bars, channel names
+signal    = "#d9482b"  # shu, the only colour: active workspace, mention badges, hot temperatures
+hover     = "#6a6a6a"  # buttons under the mouse
 
 [terminal]
 foreground = "#d0d0d0"
 background = "#050505"
-cursor     = "#d9482b"
+cursor     = "#ffffff"
 selection_fg = "#050505"
 selection_bg = "#d0d0d0"
 url        = "#ffffff"
@@ -56,11 +58,11 @@ glow               = 0
 default = "great-wave-original-1920x1080.png"  # put it in themes/ascii/wallpapers/
 
 [fetch]
-logo  = "wave.txt"
+logo  = "torii.txt"
 type  = "file"
 color = "#ffffff"
 
 [bar]
 logo       = "波"
-logo_color = "#d9482b"
+logo_color = "#ffffff"
 workspaces = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]

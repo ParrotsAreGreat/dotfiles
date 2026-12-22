@@ -36,7 +36,7 @@
   --sidebar-border-color: var(--rice-raised) !important;
   --link-color: var(--rice-highlight) !important;
   --button-primary-bgcolor: var(--rice-accent) !important;
-  --button-primary-hover-bgcolor: var(--rice-error) !important;
+  --button-primary-hover-bgcolor: var(--rice-hover) !important;
   --color-accent-primary: var(--rice-accent) !important;
 }
 

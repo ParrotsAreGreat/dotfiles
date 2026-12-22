@@ -66,8 +66,8 @@ FocusScope {
         color: Qt.alpha(strip.pal.bg ?? "#000000", 0.92)
         Behavior on color { ColorAnimation { duration: 200 } }
 
-        Rectangle { width: parent.width; height: 2; anchors.top: parent.top; color: strip.pal.accent ?? "#ffffff" }
-        Rectangle { width: parent.width; height: 2; anchors.bottom: parent.bottom; color: strip.pal.accent ?? "#ffffff" }
+        Rectangle { width: parent.width; height: 2; anchors.top: parent.top; color: strip.pal.label ?? strip.pal.accent ?? "#ffffff" }
+        Rectangle { width: parent.width; height: 2; anchors.bottom: parent.bottom; color: strip.pal.label ?? strip.pal.accent ?? "#ffffff" }
 
         // Swallow clicks so the dim layer behind doesn't close the popup.
         MouseArea { anchors.fill: parent }
@@ -112,7 +112,7 @@ FocusScope {
                     font.family: cell.modelData.fonts ? cell.modelData.fonts.title : "sans-serif"
                     font.pixelSize: 64
                     font.bold: true
-                    color: cell.p.accent ?? "#888888"
+                    color: cell.p.label ?? cell.p.accent ?? "#888888"
                     style: Text.Outline
                     styleColor: cell.selected ? (cell.p.highlight ?? "transparent") : "transparent"
                 }

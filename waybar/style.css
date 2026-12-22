@@ -53,7 +53,7 @@ window#waybar {
 }
 
 #workspaces button.active {
-  background: @crimson;
+  background: @signal;
   color: @paper;
 }
 
@@ -65,13 +65,13 @@ window#waybar {
 #pulseaudio { color: @sakura; }
 #pulseaudio.muted { color: @muted; }
 #custom-music { color: @sakura; font-size: 16px; }
-#custom-music:hover { color: @crimson; }
+#custom-music:hover { color: @label; }
 #cpu, #memory { color: @dim; }
 #custom-notification { color: @gold; }
 
 tooltip {
   background: @base;
-  border: 1px solid @crimson;
+  border: 1px solid @label;
   border-radius: 8px;
 }
 tooltip label { color: @paper; }

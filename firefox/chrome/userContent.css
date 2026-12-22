@@ -50,7 +50,7 @@
     --in-content-box-background: var(--rice-surface) !important;
     --in-content-box-border-color: var(--rice-raised) !important;
     --in-content-primary-button-background: var(--rice-accent) !important;
-    --in-content-primary-button-background-hover: var(--rice-error) !important;
+    --in-content-primary-button-background-hover: var(--rice-hover) !important;
     --in-content-accent-color: var(--rice-accent) !important;
     --link-color: var(--rice-highlight) !important;
     --color-accent-primary: var(--rice-accent) !important;

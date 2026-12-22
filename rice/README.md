@@ -72,9 +72,11 @@ Every Quickshell widget takes its colours and fonts from `Theme.qml` (`Theme.acc
 which reads `~/.local/state/rice/quickshell.json`. `rice apply` rewrites that file, so open widgets recolour
 without a restart. `[style] crt = true` turns on scanlines and the switch glitch for a theme.
 
-Optional theme settings: `palette.label` (panel labels, bars and channel names; defaults to the
-accent, ASCII sets it to grey so its red stays for focus and alerts) and `[style] glow` (neon glow
-on Discord names in pixels, 0 = off).
+Optional palette roles, for a theme that wants its colour in few places: `label` (borders, panel
+labels, bars, channel names; defaults to the accent), `signal` (active workspace, mention badges,
+hot temperatures; defaults to the accent) and `hover` (buttons under the mouse; defaults to error).
+ASCII uses them to stay grey with red only for what matters. `[style] glow` is the neon glow on
+Discord names in pixels (0 = off).
 
 They only show choices and then call `rice apply` or `rice wallpaper`. Needs
 `~/.config/quickshell` linked to `~/dotfiles/quickshell`.

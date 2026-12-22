@@ -10,6 +10,7 @@ configuration {
     muted:   {{palette.muted}};
     paper:   {{palette.text}};
     crimson: {{palette.accent}};
+    label:   {{palette.label}};
     sakura:  {{palette.highlight}};
     gold:    {{palette.warn}};
 }
