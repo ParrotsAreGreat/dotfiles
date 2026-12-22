@@ -55,6 +55,10 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
 - Left/Right or scroll to move, Enter or click the middle one to apply, Esc to close.
   Nothing changes until you press Enter.
 
+Every Quickshell widget takes its colours and fonts from `Theme.qml` (`Theme.accent`, `Theme.fontMono`, ...),
+which reads `~/.local/state/rice/quickshell.json`. `rice apply` rewrites that file, so open widgets recolour
+without a restart. `[style] crt = true` turns on scanlines and the switch glitch for a theme.
+
 They only show choices and then call `rice apply` or `rice wallpaper`. Needs
 `~/.config/quickshell` linked to `~/dotfiles/quickshell`.
 

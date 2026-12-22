@@ -54,6 +54,9 @@ pub struct Style {
     pub app_opacity: f32,
     pub blur: bool,
     pub rounding: u32,
+    /// CRT touches (scanlines, switch glitch) on our own Quickshell widgets.
+    #[serde(default)]
+    pub crt: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -194,6 +197,7 @@ impl Theme {
         v.insert("style.app_alpha".into(), format!("{:02x}", (st.app_opacity.clamp(0.0, 1.0) * 255.0).round() as u8));
         v.insert("style.blur".into(), st.blur.to_string());
         v.insert("style.rounding".into(), st.rounding.to_string());
+        v.insert("style.crt".into(), st.crt.to_string());
         // fetch.logo is filled in by apply, which knows where the theme folder is.
         let f = &self.fetch;
         v.insert("fetch.type".into(), f.kind.clone());
