@@ -1,6 +1,6 @@
 // Music pop-down: Super+P drops it from the top of the screen you're on.
 // Shows the current player (Spotify first) through MPRIS: cover, title,
-// artist, a seek bar, controls, and a cava visualizer in the theme's colours.
+// artist, a seek bar, controls with shuffle/repeat, and a cava visualizer in the theme's colours.
 // A vertical volume bar on the right sets the player's own volume (drag it,
 // or scroll anywhere); system volume isn't touched.
 // Esc or Super+P again closes it. cava only runs while it's open.
@@ -258,6 +258,13 @@ Scope {
                 anchors.topMargin: 8
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 44
+                // Shuffle: lit when on.
+                ModeButton {
+                    glyph: "⇄"
+                    lit: music.player?.shuffle ?? false
+                    usable: music.player?.shuffleSupported ?? false
+                    onClicked: music.player.shuffle = !music.player.shuffle
+                }
                 Repeater {
                     // Plain Unicode shapes in the mono font, so no colour emoji.
                     model: [
@@ -268,7 +275,9 @@ Scope {
                     Text {
                         required property var modelData
                         width: 48
+                        height: 40
                         horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
                         text: modelData.glyph
                         color: area.containsMouse ? Theme.highlight : Theme.accent
                         opacity: modelData.on() ? 1 : 0.35
@@ -283,6 +292,18 @@ Scope {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: if (parent.modelData.on()) parent.modelData.act()
                         }
+                    }
+                }
+                // Repeat: off -> whole playlist -> this song (shows a small 1).
+                ModeButton {
+                    glyph: music.player?.loopState === MprisLoopState.Track ? "↻¹" : "↻"
+                    lit: (music.player?.loopState ?? MprisLoopState.None) !== MprisLoopState.None
+                    usable: music.player?.loopSupported ?? false
+                    onClicked: {
+                        const l = music.player.loopState
+                        music.player.loopState = l === MprisLoopState.None ? MprisLoopState.Playlist
+                                               : l === MprisLoopState.Playlist ? MprisLoopState.Track
+                                               : MprisLoopState.None
                     }
                 }
             }
@@ -319,6 +340,32 @@ Scope {
                     for (let y = 0; y < height; y += 3) ctx.fillRect(0, y, width, 1)
                 }
             }
+        }
+    }
+
+    // Small toggle for shuffle/repeat, same mono font as the big controls.
+    component ModeButton: Text {
+        property string glyph
+        property bool lit
+        property bool usable
+        signal clicked()
+        width: 40
+        height: 40
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        text: glyph
+        color: lit || modeArea.containsMouse ? Theme.highlight : Theme.accent
+        opacity: !usable ? 0.2 : lit ? 1 : 0.45
+        font.family: Theme.fontMono
+        font.pixelSize: 24
+        font.bold: true
+        MouseArea {
+            id: modeArea
+            anchors.fill: parent
+            anchors.margins: -6
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: if (parent.usable) parent.clicked()
         }
     }
 }
