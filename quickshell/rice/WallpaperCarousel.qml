@@ -22,6 +22,19 @@ FocusScope {
     Keys.onLeftPressed: list.decrementCurrentIndex()
     Keys.onRightPressed: list.incrementCurrentIndex()
 
+    function activeIndex() {
+        for (let i = 0; i < wallpapers.length; i++)
+            if (wallpapers[i].active) return i
+        return 0
+    }
+    function syncToActive() {
+        Qt.callLater(() => {
+            if (list.count === 0) return
+            list.currentIndex = activeIndex()
+            list.positionViewAtIndex(list.currentIndex, ListView.Center)
+        })
+    }
+
     function pickCurrent() {
         const w = wallpapers[list.currentIndex]
         if (w) picked(w.name)
@@ -43,8 +56,13 @@ FocusScope {
         height: carousel.cardH + 60
         orientation: ListView.Horizontal
         model: carousel.wallpapers
-        // Start on the one in use, once the items exist (the view resets it to 0 right after a model change, so wait a tick).
-        onCountChanged: if (count > 0) Qt.callLater(() => { currentIndex = Math.max(0, carousel.wallpapers.findIndex(w => w.active)); positionViewAtIndex(currentIndex, ListView.Center) })
+        // Start on the one in use. The list is refreshed every time the picker opens,
+        // usually with the same number of wallpapers, so count alone doesn't change:
+        // also re-sync when the model itself is replaced. The view resets to 0 right
+        // after a model change, so wait a tick.
+        onCountChanged: carousel.syncToActive()
+        onModelChanged: carousel.syncToActive()
+        Component.onCompleted: carousel.syncToActive()
         spacing: -carousel.cardH * carousel.skew * 0.4
         highlightRangeMode: ListView.StrictlyEnforceRange
         preferredHighlightBegin: (width - carousel.cardW) / 2
