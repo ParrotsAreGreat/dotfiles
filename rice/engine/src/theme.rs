@@ -24,6 +24,30 @@ pub struct Theme {
     pub wallpaper: Wallpaper,
     pub fetch: Fetch,
     pub icons: Icons,
+    #[serde(default)]
+    pub bar: Bar,
+}
+
+/// Waybar bits that change per theme: the logo in the top left and the
+/// workspace names. Leave [bar] out to get a plain bar with numbers.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, default)]
+pub struct Bar {
+    /// One symbol (plain Unicode, no emoji).
+    pub logo: String,
+    pub logo_color: String,
+    /// Names for workspaces 1 to 10.
+    pub workspaces: Vec<String>,
+}
+
+impl Default for Bar {
+    fn default() -> Self {
+        Bar {
+            logo: "◆".into(),
+            logo_color: "#ffffff".into(),
+            workspaces: (1..=10).map(|n| n.to_string()).collect(),
+        }
+    }
 }
 
 #[derive(Debug, Deserialize)]
@@ -166,6 +190,12 @@ impl Theme {
         if f.kind.starts_with("kitty") && (f.width.is_none() || f.height.is_none()) {
             problems.push("fetch.width and fetch.height are needed for a picture logo".into());
         }
+        if self.bar.workspaces.len() != 10 {
+            problems.push(format!("bar.workspaces needs 10 names, has {}", self.bar.workspaces.len()));
+        }
+        if !is_hex(&self.bar.logo_color) {
+            problems.push(format!("bar.logo_color = \"{}\" is not #rrggbb", self.bar.logo_color));
+        }
         if problems.is_empty() { Ok(()) } else { Err(problems.join("\n  ")) }
     }
 
@@ -215,6 +245,13 @@ impl Theme {
         let cells = |n: Option<u32>| n.map_or("null".to_string(), |n| n.to_string());
         v.insert("fetch.width".into(), cells(f.width));
         v.insert("fetch.height".into(), cells(f.height));
+        // Bar text goes into JSON strings, so escape it the JSON way.
+        let json = |t: &str| serde_json::to_string(t).unwrap_or_else(|_| "\"\"".into());
+        v.insert("bar.logo".into(), json(&self.bar.logo));
+        v.insert("bar.logo_color".into(), self.bar.logo_color.clone());
+        for (i, w) in self.bar.workspaces.iter().enumerate() {
+            v.insert(format!("bar.ws{}", i + 1), json(w));
+        }
         v
     }
 }

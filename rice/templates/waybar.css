@@ -10,5 +10,6 @@
 @define-color sakura   {{palette.highlight}};
 @define-color gold     {{palette.warn}};
 @define-color indigo   {{palette.info}};
+@define-color logo     {{bar.logo_color}};
 
 * { font-family: "{{fonts.mono}}"; }

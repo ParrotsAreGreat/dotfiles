@@ -55,3 +55,8 @@ default = "~/Pictures/teto-guitar.jpg"  # what Hyprland showed before rice
 logo  = "~/.config/fastfetch/griffin.txt"  # gold braille griffin
 type  = "file"
 color = "#d4a45e"
+
+[bar]
+logo       = "✿"
+logo_color = "#d4a45e"  # gold
+workspaces = ["網", "学", "遊", "飾", "空", "話", "音", "移", "九", "十"]

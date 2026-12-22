@@ -14,13 +14,13 @@ window#waybar {
 }
 
 /* Every module is a little rounded "pill" */
-#custom-griffin,
+#custom-logo,
+#custom-music,
 #workspaces,
 #clock,
 #mpris,
 #tray,
 #pulseaudio,
-#network,
 #cpu,
 #memory,
 #custom-notification {
@@ -30,8 +30,8 @@ window#waybar {
   padding: 0 12px;
 }
 
-#custom-griffin {
-  color: @gold;
+#custom-logo {
+  color: @logo;
   font-size: 23px;
   padding: 0 14px;
 }
@@ -64,7 +64,8 @@ window#waybar {
 #clock { color: @gold; }
 #pulseaudio { color: @sakura; }
 #pulseaudio.muted { color: @muted; }
-#network { color: @indigo; }
+#custom-music { color: @sakura; font-size: 16px; }
+#custom-music:hover { color: @crimson; }
 #cpu, #memory { color: @dim; }
 #custom-notification { color: @gold; }
 
