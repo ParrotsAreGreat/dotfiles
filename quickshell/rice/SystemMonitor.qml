@@ -147,13 +147,13 @@ Scope {
                 Image {
                     id: emblem
                     Layout.alignment: Qt.AlignHCenter
-                    Layout.preferredWidth: 220
-                    Layout.preferredHeight: 220
+                    Layout.preferredWidth: 270
+                    Layout.preferredHeight: 270
                     Layout.bottomMargin: 8
                     visible: status === Image.Ready
                     source: "file://" + Quickshell.env("HOME") + "/dotfiles/rice/themes/" + Theme.themeId + "/sysmon/emblem.png"
                     fillMode: Image.PreserveAspectFit
-                    sourceSize.width: 440                // sharp, without loading a huge file
+                    sourceSize.width: 540                // sharp, without loading a huge file
                     smooth: true
                     mipmap: true
                     cache: false
