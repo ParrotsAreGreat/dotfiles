@@ -4,6 +4,8 @@ rice/themes/*/wallpapers/
 # fetch pictures can be fan art too; text logos are fine to commit
 rice/themes/*/fetch/*.png
 rice/themes/*/fetch/*.jpg
+# system monitor emblems (fan art)
+rice/themes/*/sysmon/
 
 # rice engine: build output and generated per-app files
 rice/engine/target/
