@@ -45,6 +45,13 @@ Scope {
         return all.length > 1 ? all[1] : all[0]
     }
 
+    // ---- fan names. The fan chip only says fan1, fan2, ...; this is the usual
+    // header order on MSI B650 boards (fan2 = pump header). Rename freely.
+    readonly property var fanNames: ({
+        fan1: "CPU", fan2: "Pump", fan3: "Sys 1", fan4: "Sys 2",
+        fan5: "Sys 3", fan6: "Sys 4", fan7: "Sys 5", fan8: "Sys 6"
+    })
+
     // ---- formatting
     function gib(bytes) { return (bytes / 1073741824).toFixed(1) }
     function rate(bps) {
@@ -123,7 +130,7 @@ Scope {
                 }
                 Section {
                     label: "COOLING"
-                    lines: (mon.s.fans ?? []).map(f => "> " + f.label + ": " + f.rpm + " RPM")
+                    lines: (mon.s.fans ?? []).map(f => "> " + (mon.fanNames[f.label] ?? f.label) + ": " + f.rpm + " RPM")
                            .concat(mon.s.gpu_stats && mon.s.gpu_stats.fan !== null
                                    ? ["> GPU fan: " + Math.round(mon.s.gpu_stats.fan) + "%"] : [])
                 }
