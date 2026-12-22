@@ -336,7 +336,24 @@ hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd("thunar"))
 hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd("rofi -show drun"))
 
 -- Windows
-hl.bind(mainMod .. " + Q",  hl.dsp.window.close())
+-- hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+-- Gaming mode: Super+G toggles it, and while it's on Super+Q won't close windows.
+local gaming_mode = false
+
+hl.bind(mainMod .. " + Q", function()
+    if not gaming_mode then
+        hl.dispatch(hl.dsp.window.close())
+    end
+end)
+
+hl.bind(mainMod .. " + G", function()
+    gaming_mode = not gaming_mode
+    if gaming_mode then
+        hl.dispatch(hl.dsp.exec_cmd("notify-send -u low 'Gaming mode ON' 'Super+Q is blocked'"))
+    else
+        hl.dispatch(hl.dsp.exec_cmd("notify-send -u low 'Gaming mode OFF' 'Super+Q closes windows again'"))
+    end
+end)
 hl.bind("ALT + F4",         hl.dsp.window.close())
 hl.bind(mainMod .. " + T",  hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F",  hl.dsp.window.fullscreen())
