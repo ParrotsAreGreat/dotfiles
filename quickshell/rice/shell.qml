@@ -77,11 +77,15 @@ ShellRoot {
         Quickshell.execDetached([rice, "wallpaper", name])
     }
 
+    SystemMonitor { id: monitor }
+
     IpcHandler {
         target: "rice"
         function themes(): void { root.open("themes") }
         function wallpapers(): void { root.open("wallpapers") }
         function close(): void { root.close() }
+        // Super+I: the system monitor on the side screen.
+        function sysmon(): void { monitor.toggle() }
         // `rice apply` calls this so open panels recolour right away.
         function reloadTheme(): void { Theme.reload() }
     }
