@@ -127,9 +127,9 @@ nav[aria-label="Servers sidebar"],
 }
 
 /* ---------- Channel list ---------- */
-/* Read channels: the theme's bright accent (Loji red). */
+/* Read channels: the accent, dimmed a bit so unread ones pop. */
 [class*="containerDefault_"] [class*="name_"] {
-  color: var(--is-crimson) !important;
+  color: rgba({{palette.accent|rgb}}, 0.7) !important;
 }
 /* Unread channels: bright, bold, with an accent bar on the left. */
 [class*="modeUnread_"] [class*="name_"] {
@@ -153,7 +153,7 @@ nav[aria-label="Servers sidebar"],
 /* Direct messages list: same idea as channels. */
 [class*="privateChannels_"] [class*="name_"],
 [class*="privateChannels_"] [class*="name_"] * {
-  color: var(--is-crimson) !important;
+  color: rgba({{palette.accent|rgb}}, 0.7) !important;
   opacity: 1 !important;
 }
 [class*="privateChannels_"] [class*="subText_"],
@@ -211,25 +211,27 @@ a[class*="anchor_"] {
 }
 
 /* ---------- Neon glow (like the Loji inspo) ---------- */
-/* Strength lives here; set --is-glow to 0px to turn it off. */
-:root { --is-glow: 6px; }
-[class*="containerDefault_"] [class*="name_"],
-[class*="privateChannels_"] [class*="name_"],
+/* Glow size. Change it here, then run `rice apply`. 0px turns it off. */
+:root { --is-glow: 7px; }
+/* Headers keep a faint glow; read channels and DMs get none. */
 h2[class*="name_"],
-h3[class*="name_"],
-[class*="title_"] h1,
-[class*="titleWrapper_"] h1 {
-  text-shadow:
-    0 0 calc(var(--is-glow) * 0.5) rgba({{palette.accent|rgb}}, 0.9),
-    0 0 var(--is-glow) rgba({{palette.accent|rgb}}, 0.6),
-    0 0 calc(var(--is-glow) * 2) rgba({{palette.accent|rgb}}, 0.35) !important;
+h3[class*="name_"] {
+  text-shadow: 0 0 calc(var(--is-glow) * 0.6) rgba({{palette.accent|rgb}}, 0.5) !important;
 }
-/* Unread and open channels glow pale, like the hot core of a neon tube. */
-[class*="modeUnread_"] [class*="name_"],
-[class*="modeSelected_"] [class*="name_"],
-[class*="privateChannels_"] [class*="selected_"] [class*="name_"] {
+/* Unread channels: bright neon tube, pale core and a wide red glow. */
+[class*="modeUnread_"] [class*="name_"] {
+  color: {{palette.highlight}} !important;
+  font-weight: 700 !important;
   text-shadow:
-    0 0 calc(var(--is-glow) * 0.5) rgba({{palette.highlight|rgb}}, 0.8),
-    0 0 var(--is-glow) rgba({{palette.accent|rgb}}, 0.9),
-    0 0 calc(var(--is-glow) * 2.5) rgba({{palette.accent|rgb}}, 0.6) !important;
+    0 0 calc(var(--is-glow) * 0.4) rgba({{palette.highlight|rgb}}, 0.9),
+    0 0 var(--is-glow) rgba({{palette.accent|rgb}}, 1),
+    0 0 calc(var(--is-glow) * 2) rgba({{palette.accent|rgb}}, 0.8),
+    0 0 calc(var(--is-glow) * 3.5) rgba({{palette.accent|rgb}}, 0.5) !important;
+}
+/* The channel or DM you're in: full accent with a soft glow. */
+[class*="modeSelected_"] [class*="name_"],
+[class*="privateChannels_"] [class*="selected_"] [class*="name_"],
+[class*="privateChannels_"] [class*="selected_"] [class*="name_"] * {
+  color: var(--is-crimson) !important;
+  text-shadow: 0 0 calc(var(--is-glow) * 0.8) rgba({{palette.accent|rgb}}, 0.7) !important;
 }
