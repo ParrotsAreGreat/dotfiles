@@ -139,7 +139,17 @@ Scope {
                     lines: (mon.s.top ?? []).map(p => "> " + p.name.padEnd(16).slice(0, 16) + " " + Math.round(p.cpu) + "%")
                 }
 
-                Item { Layout.fillHeight: true }   // push everything up
+                Item { Layout.fillHeight: true; visible: !Theme.kanaRain }   // push everything up
+
+                // Falling kana in the free space (ASCII theme).
+                KanaRain {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    visible: Theme.kanaRain
+                    headColor: Theme.highlight
+                    trailColor: Theme.label
+                    fontFamily: Theme.fontMono
+                }
 
                 // The theme's emblem at the bottom (Loji: the Long March coat of arms).
                 // Put a PNG at rice/themes/<theme>/sysmon/emblem.png; it's gitignored

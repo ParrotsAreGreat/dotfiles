@@ -78,6 +78,7 @@ defaults to the accent), `active` and `on_active` (current workspace and its tex
 accent and text) and `hover` (buttons under the mouse; defaults to error).
 ASCII uses them to stay grey with red only for what matters. `[style] glow` is the neon glow on
 Discord names in pixels (0 = off), and `channel_opacity` how bright read channels are (default 0.7).
+`[style] kana_rain = true` fills the free space in the system panel with falling kana (`KanaRain.qml`).
 
 They only show choices and then call `rice apply` or `rice wallpaper`. Needs
 `~/.config/quickshell` linked to `~/dotfiles/quickshell`.

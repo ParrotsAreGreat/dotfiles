@@ -26,6 +26,7 @@
   "style": {
     "opacity": {{style.app_opacity}},
     "rounding": {{style.rounding}},
-    "crt": {{style.crt}}
+    "crt": {{style.crt}},
+    "kana_rain": {{style.kana_rain}}
   }
 }
