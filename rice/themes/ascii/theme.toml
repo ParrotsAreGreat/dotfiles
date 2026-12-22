@@ -58,7 +58,7 @@ glow               = 0
 default = "great-wave-original-1920x1080.png"  # put it in themes/ascii/wallpapers/
 
 [fetch]
-logo  = "wave.txt"
+logo  = "torii.txt"
 type  = "file"
 color = "#ffffff"
 
