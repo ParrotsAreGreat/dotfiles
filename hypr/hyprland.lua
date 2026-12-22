@@ -93,7 +93,9 @@ hl.exec_cmd("awww-daemon")
 hl.exec_cmd("sleep 1 && awww img ~/.local/state/rice/wallpaper")  -- the active theme's wallpaper
 hl.exec_cmd("kitty --class kitty-drop")
 hl.exec_cmd("hyprctl setcursor " .. rice.cursor_theme .. " " .. rice.cursor_size)
-hl.exec_cmd("eww open reactor-side")
+-- eww reactor panel replaced by the Quickshell system monitor (Super+I) on 22 Dec 2026.
+-- eww/ stays in dotfiles for now; to bring it back, uncomment the next line.
+-- hl.exec_cmd("eww open reactor-side")
 hl.exec_cmd("qs -c rice")  -- theme/wallpaper selectors (quickshell/rice)
 end)
 
