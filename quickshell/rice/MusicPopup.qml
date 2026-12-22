@@ -70,10 +70,12 @@ Scope {
         visible: music.open || slide.running
         color: "transparent"
         anchors.top: true
-        margins.top: 8
+        // Ignore other panels' reserved space so the system monitor on the
+        // side screen doesn't push it off centre; the margin clears Waybar.
+        margins.top: 48
         implicitWidth: 560
         implicitHeight: 250
-        exclusionMode: ExclusionMode.Normal   // sits below Waybar
+        exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "rice-music"
         WlrLayershell.keyboardFocus: music.open ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
