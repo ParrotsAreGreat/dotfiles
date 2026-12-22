@@ -47,6 +47,7 @@ app_opacity        = 0.85
 terminal_font_size = 11.0
 blur               = true
 rounding           = 12
+glow               = 7
 
 [wallpaper]
 default = "~/Pictures/teto-guitar.jpg"  # what Hyprland showed before rice

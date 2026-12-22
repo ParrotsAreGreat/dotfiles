@@ -51,6 +51,7 @@ terminal_font_size = 11.0
 blur               = false  # crisp wallpaper behind windows
 rounding           = 12
 crt                = true   # scanlines + switch glitch on Quickshell widgets
+glow               = 7      # neon glow on Discord names, in pixels (0 = off)
 
 [wallpaper]
 default = "shanghai-night-red-1920x1080.jpg"  # put it in themes/loji/wallpapers/

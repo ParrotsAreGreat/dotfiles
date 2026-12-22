@@ -7,6 +7,7 @@
     "surface": "{{palette.surface}}",
     "raised": "{{palette.raised}}",
     "accent": "{{palette.accent}}",
+    "label": "{{palette.label}}",
     "accent2": "{{palette.accent2}}",
     "highlight": "{{palette.highlight}}",
     "text": "{{palette.text}}",

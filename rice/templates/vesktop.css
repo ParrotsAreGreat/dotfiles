@@ -70,7 +70,7 @@
   --header-primary: var(--is-text);
   --header-secondary: var(--is-sakura);
   --text-link: var(--is-link);
-  --channels-default: var(--is-crimson);
+  --channels-default: {{palette.label}};
   --interactive-normal: var(--is-text-muted);
   --interactive-hover: var(--is-text);
   --interactive-active: var(--is-text);
@@ -90,8 +90,8 @@
   --mention-foreground: var(--is-sakura);
 
   /* Scrollbars */
-  --scrollbar-auto-thumb: rgba({{palette.accent|rgb}}, 0.55);
-  --scrollbar-thin-thumb: rgba({{palette.accent|rgb}}, 0.55);
+  --scrollbar-auto-thumb: rgba({{palette.label|rgb}}, 0.55);
+  --scrollbar-thin-thumb: rgba({{palette.label|rgb}}, 0.55);
   --scrollbar-auto-track: transparent;
 }
 
@@ -129,7 +129,7 @@ nav[aria-label="Servers sidebar"],
 /* ---------- Channel list ---------- */
 /* Read channels: the accent, dimmed a bit so unread ones pop. */
 [class*="containerDefault_"] [class*="name_"] {
-  color: rgba({{palette.accent|rgb}}, 0.7) !important;
+  color: rgba({{palette.label|rgb}}, 0.7) !important;
 }
 /* Unread channels: bright, bold, with an accent bar on the left. */
 [class*="modeUnread_"] [class*="name_"] {
@@ -153,7 +153,7 @@ nav[aria-label="Servers sidebar"],
 /* Direct messages list: same idea as channels. */
 [class*="privateChannels_"] [class*="name_"],
 [class*="privateChannels_"] [class*="name_"] * {
-  color: rgba({{palette.accent|rgb}}, 0.7) !important;
+  color: rgba({{palette.label|rgb}}, 0.7) !important;
   opacity: 1 !important;
 }
 [class*="privateChannels_"] [class*="subText_"],
@@ -211,8 +211,8 @@ a[class*="anchor_"] {
 }
 
 /* ---------- Neon glow (like the Loji inspo) ---------- */
-/* Glow size. Change it here, then run `rice apply`. 0px turns it off. */
-:root { --is-glow: 7px; }
+/* Glow size: `glow` under [style] in the theme's theme.toml. */
+:root { --is-glow: {{style.glow}}px; }
 /* Headers keep a faint glow; read channels and DMs get none. */
 h2[class*="name_"],
 h3[class*="name_"] {
