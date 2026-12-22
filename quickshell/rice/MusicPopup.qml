@@ -108,7 +108,7 @@ Scope {
             color: Qt.alpha(Theme.bg, Math.max(Theme.opacity, 0.85))
             radius: Theme.rounding
             border.width: 2
-            border.color: Theme.accent
+            border.color: Theme.label
             focus: music.open
             Keys.onEscapePressed: music.open = false
 
@@ -145,7 +145,7 @@ Scope {
 
                     Text {
                         text: "[ NOW PLAYING ]"
-                        color: Theme.accent
+                        color: Theme.label
                         font.family: Theme.fontLabel
                         font.pixelSize: 14
                         font.weight: Font.Black
@@ -183,7 +183,7 @@ Scope {
                             Rectangle {
                                 width: parent.width * Math.min(1, (music.player?.position ?? 0) / Math.max(music.player?.length ?? 1, 1))
                                 height: parent.height; radius: 2
-                                color: Theme.accent
+                                color: Theme.label
                             }
                         }
                         MouseArea {
@@ -223,7 +223,7 @@ Scope {
                                 anchors.bottom: parent.bottom
                                 width: parent.width; radius: 2
                                 height: parent.height * Math.min(1, music.volume)
-                                color: music.muted ? Theme.accent2 : Theme.accent
+                                color: music.muted ? Theme.accent2 : Theme.label
                             }
                         }
                         MouseArea {
@@ -279,7 +279,7 @@ Scope {
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         text: modelData.glyph
-                        color: area.containsMouse ? Theme.highlight : Theme.accent
+                        color: area.containsMouse ? Theme.highlight : Theme.label
                         opacity: modelData.on() ? 1 : 0.35
                         font.family: Theme.fontMono
                         font.pixelSize: 34
@@ -323,7 +323,7 @@ Scope {
                         height: Math.max(2, v * 40)
                         anchors.bottom: parent.bottom
                         radius: 1
-                        color: Theme.accent
+                        color: Theme.label
                         opacity: 0.4 + 0.6 * v   // louder = brighter, same colour
                     }
                 }
@@ -354,7 +354,7 @@ Scope {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         text: glyph
-        color: lit || modeArea.containsMouse ? Theme.highlight : Theme.accent
+        color: lit || modeArea.containsMouse ? Theme.highlight : Theme.label
         opacity: !usable ? 0.2 : lit ? 1 : 0.45
         font.family: Theme.fontMono
         font.pixelSize: 24

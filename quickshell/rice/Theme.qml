@@ -43,6 +43,8 @@ Singleton {
     readonly property color surface:   json.palette.surface   ?? "#2a1d20"
     readonly property color raised:    json.palette.raised    ?? "#3b2a2e"
     readonly property color accent:    json.palette.accent    ?? "#b8474d"
+    // Labels, bars and controls. Same as accent unless the theme sets palette.label.
+    readonly property color label:     json.palette.label     ?? accent
     readonly property color accent2:   json.palette.accent2   ?? "#d9707a"
     readonly property color highlight: json.palette.highlight ?? "#e8a9a5"
     readonly property color text:      json.palette.text      ?? "#f0e6e0"

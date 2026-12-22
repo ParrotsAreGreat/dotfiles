@@ -89,6 +89,9 @@ pub struct Style {
     /// CRT touches (scanlines, switch glitch) on our own Quickshell widgets.
     #[serde(default)]
     pub crt: bool,
+    /// Neon glow on text in Vesktop, in pixels. 0 = none.
+    #[serde(default)]
+    pub glow: u32,
 }
 
 #[derive(Debug, Deserialize)]
@@ -146,7 +149,7 @@ impl Theme {
             }
         }
         for key in self.palette.keys() {
-            if !ROLES.contains(&key.as_str()) {
+            if !ROLES.contains(&key.as_str()) && key != "label" {
                 problems.push(format!("palette.{key} is not a known role ({})", ROLES.join(", ")));
             }
         }
@@ -190,6 +193,9 @@ impl Theme {
         if f.kind.starts_with("kitty") && (f.width.is_none() || f.height.is_none()) {
             problems.push("fetch.width and fetch.height are needed for a picture logo".into());
         }
+        if let Some(v) = self.palette.get("label").filter(|v| !is_hex(v)) {
+            problems.push(format!("palette.label = \"{v}\" is not #rrggbb"));
+        }
         if self.bar.workspaces.len() != 10 {
             problems.push(format!("bar.workspaces needs 10 names, has {}", self.bar.workspaces.len()));
         }
@@ -207,6 +213,11 @@ impl Theme {
         v.insert("mode".into(), self.mode.clone());
         for (k, c) in &self.palette {
             v.insert(format!("palette.{k}"), c.clone());
+        }
+        // Optional role: panel labels, bars and channel names. Same as the accent unless
+        // a theme wants to keep its accent for focus and alerts only.
+        if !v.contains_key("palette.label") {
+            v.insert("palette.label".into(), self.palette.get("accent").cloned().unwrap_or_default());
         }
         let t = &self.terminal;
         for (k, c) in [
@@ -237,6 +248,7 @@ impl Theme {
         v.insert("style.blur".into(), st.blur.to_string());
         v.insert("style.rounding".into(), st.rounding.to_string());
         v.insert("style.crt".into(), st.crt.to_string());
+        v.insert("style.glow".into(), st.glow.to_string());
         // fetch.logo is filled in by apply, which knows where the theme folder is.
         let f = &self.fetch;
         v.insert("fetch.type".into(), f.kind.clone());

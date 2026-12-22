@@ -66,7 +66,7 @@
       "terminal.ansi.bright_white": "{{ansi.15}}",
       "players": [{ "cursor": "{{palette.highlight}}", "selection": "{{palette.accent}}40", "background": "{{palette.highlight}}" }],
       "syntax": {
-        "keyword": { "color": "{{palette.accent}}", "font_weight": 600 },
+        "keyword": { "color": "{{palette.label}}", "font_weight": 600 },
         "function": { "color": "{{palette.highlight}}" },
         "string": { "color": "{{ansi.6}}" },
         "number": { "color": "{{palette.warn}}" },
@@ -78,7 +78,7 @@
         "comment": { "color": "{{palette.muted}}", "font_style": "italic" },
         "operator": { "color": "{{ansi.7}}" },
         "punctuation": { "color": "{{ansi.7}}" },
-        "tag": { "color": "{{palette.accent}}" },
+        "tag": { "color": "{{palette.label}}" },
         "attribute": { "color": "{{palette.warn}}" },
         "title": { "color": "{{palette.highlight}}", "font_weight": 700 },
         "link_uri": { "color": "{{palette.info}}" }

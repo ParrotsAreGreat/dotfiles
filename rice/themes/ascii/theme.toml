@@ -1,0 +1,66 @@
+# ASCII: dark Japanese ASCII art. White and grey ink on black, plus one hue.
+# The vermilion (shu, like a hanko stamp) is only for focus, the active workspace and alerts.
+name = "ASCII"
+mode = "dark"
+
+[palette]
+bg        = "#050505"
+surface   = "#0f0f0f"
+raised    = "#242424"
+accent    = "#d9482b"  # shu, the only colour
+accent2   = "#8a8a8a"
+highlight = "#ffffff"
+text      = "#d0d0d0"
+muted     = "#7a7a7a"
+info      = "#b4b4b4"  # links (they are underlined too)
+warn      = "#f0f0f0"
+error     = "#ff6a4a"  # brighter shu
+ok        = "#c4c4c4"
+label     = "#c8c8c8"  # panel labels, bars, channel names: grey here instead of the accent
+
+[terminal]
+foreground = "#d0d0d0"
+background = "#050505"
+cursor     = "#d9482b"
+selection_fg = "#050505"
+selection_bg = "#d0d0d0"
+url        = "#ffffff"
+# Greys for everything except red and bright red, so errors and deleted lines are what you notice.
+ansi = [
+  "#141414", "#d9482b", "#e6e6e6", "#bdbdbd", "#8f8f8f", "#a6a6a6", "#d6d6d6", "#c8c8c8",
+  "#6e6e6e", "#ff6a4a", "#ffffff", "#dadada", "#adadad", "#bcbcbc", "#ececec", "#ffffff",
+]
+
+[fonts]
+mono    = "Sarasa Mono J"        # Japanese is exactly two cells wide, so ASCII art lines up
+title   = "Noto Serif CJK JP"    # mincho, from noto-fonts-cjk
+label   = "Sarasa Mono J"
+cjk     = "Noto Serif CJK JP"
+
+[cursor]
+theme = "Bibata-Modern-Loji"  # black with a red outline; reused until this theme gets its own
+size  = 24
+
+[icons]
+theme = "Papirus-Dark"
+
+[style]
+terminal_opacity   = 0.9    # the wallpaper is made of characters too, so keep it from mixing with text
+app_opacity        = 0.85
+terminal_font_size = 11.0
+blur               = false
+rounding           = 0      # square, like a text grid
+glow               = 0
+
+[wallpaper]
+default = "great-wave-original-1920x1080.png"  # put it in themes/ascii/wallpapers/
+
+[fetch]
+logo  = "wave.txt"
+type  = "file"
+color = "#ffffff"
+
+[bar]
+logo       = "波"
+logo_color = "#d9482b"
+workspaces = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
