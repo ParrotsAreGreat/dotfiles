@@ -132,7 +132,7 @@ Scope {
                     label: "COOLING"
                     lines: (mon.s.fans ?? []).map(f => "> " + (mon.fanNames[f.label] ?? f.label) + ": " + f.rpm + " RPM")
                            .concat(mon.s.gpu_stats && mon.s.gpu_stats.fan !== null
-                                   ? ["> GPU fan: " + Math.round(mon.s.gpu_stats.fan) + "%"] : [])
+                                   ? ["> GPU fan: " + (Math.round(mon.s.gpu_stats.fan) === 0 ? "idle" : Math.round(mon.s.gpu_stats.fan) + "%")] : [])
                 }
                 Section {
                     label: "TOP"
