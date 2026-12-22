@@ -41,6 +41,9 @@ cjk     = "Noto Sans CJK SC"  # from noto-fonts-cjk; use its Black weight for ha
 theme = "catppuccin-mocha-red-cursors"  # until the Bibata Loji build exists (M7)
 size  = 24
 
+[icons]
+theme = "Papirus-Dark"  # red folders: run `sudo papirus-folders -C red --theme Papirus-Dark` once
+
 [style]
 terminal_opacity   = 0.45   # very see-through, like the monochrome reference
 app_opacity        = 0.45   # Zed etc.: as see-through as the terminal

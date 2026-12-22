@@ -121,6 +121,13 @@ pub fn load_apps(rice: &Path) -> Result<Apps, String> {
     toml::from_str(&text).map_err(|e| format!("{} is not valid: {e}", file.display()))
 }
 
+/// Is there an icon theme folder with this name where GTK looks?
+fn icon_theme_installed(name: &str) -> bool {
+    [home().join(".local/share/icons"), home().join(".icons"), PathBuf::from("/usr/share/icons")]
+        .iter()
+        .any(|dir| dir.join(name).join("index.theme").is_file())
+}
+
 /// Fonts the theme names that fontconfig doesn't know. Only a warning:
 /// apps fall back to another font instead of breaking.
 fn missing_fonts(t: &theme::Theme) -> Vec<String> {
@@ -160,6 +167,9 @@ pub fn apply(paths: &Paths, id: &str, opts: &Options) -> Result<(), String> {
     fetch_logo(&theme_dir, &theme, &mut vars);
     let apps = load_apps(&paths.rice)?;
 
+    if !icon_theme_installed(&theme.icons.theme) {
+        println!("  warning: icon theme \"{}\" isn't installed, apps keep their current icons", theme.icons.theme);
+    }
     for f in missing_fonts(&theme) {
         println!("  warning: font \"{f}\" isn't installed, apps will use a fallback");
     }

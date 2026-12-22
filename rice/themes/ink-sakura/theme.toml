@@ -38,6 +38,9 @@ cjk     = "Noto Sans CJK JP"
 theme = "catppuccin-mocha-red-cursors"
 size  = 24
 
+[icons]
+theme = "breeze-dark"  # what KDE set up
+
 [style]
 terminal_opacity   = 0.85
 app_opacity        = 0.85
