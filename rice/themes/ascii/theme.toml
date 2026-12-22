@@ -1,5 +1,5 @@
 # ASCII: dark Japanese ASCII art. White and grey ink on black, plus one hue.
-# The vermilion (shu, like a hanko stamp) is only for the active workspace, mentions and alerts.
+# The vermilion (shu, like a hanko stamp) is only for mentions and alerts.
 name = "ASCII"
 mode = "dark"
 
@@ -17,7 +17,9 @@ warn      = "#f0f0f0"
 error     = "#ff6a4a"  # brighter shu
 ok        = "#c4c4c4"
 label     = "#dcdcdc"  # borders, panel labels, bars, channel names
-signal    = "#d9482b"  # shu, the only colour: active workspace, mention badges, hot temperatures
+signal    = "#d9482b"  # shu, the only colour: mention badges, hot temperatures
+active    = "#ffffff"  # current workspace
+on_active = "#050505"  # its number
 hover     = "#6a6a6a"  # buttons under the mouse
 
 [terminal]
