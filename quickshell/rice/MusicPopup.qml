@@ -1,0 +1,246 @@
+// Music pop-down: Super+P drops it from the top of the screen you're on.
+// Shows the current player (Spotify first) through MPRIS: cover, title,
+// artist, a seek bar, controls, and a cava visualizer in the theme's colours.
+// Esc or Super+P again closes it. cava only runs while it's open.
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import Quickshell.Hyprland
+import Quickshell.Services.Mpris
+
+Scope {
+    id: music
+
+    property bool open: false
+    property var bars: []
+
+    function toggle() { open = !open }
+
+    // Spotify if it's there, else whatever is playing, else the first player.
+    readonly property var player: {
+        const all = Mpris.players.values
+        let playing = null
+        for (let i = 0; i < all.length; i++) {
+            if ((all[i].identity ?? "").toLowerCase().includes("spotify")) return all[i]
+            if (playing === null && all[i].isPlaying) playing = all[i]
+        }
+        return playing ?? (all.length > 0 ? all[0] : null)
+    }
+
+    function focusedScreen() {
+        const name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""
+        const all = Quickshell.screens
+        for (let i = 0; i < all.length; i++)
+            if (all[i].name === name) return all[i]
+        return all[0]
+    }
+    onOpenChanged: if (open) {
+        win.screen = focusedScreen()
+        card.forceActiveFocus()
+    }
+
+    function time(sec) {
+        if (!(sec > 0)) return "0:00"
+        const s = Math.floor(sec)
+        return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")
+    }
+
+    // MPRIS doesn't push the position, so ask for it while playing.
+    Timer {
+        interval: 500
+        repeat: true
+        running: music.open && music.player !== null && music.player.isPlaying
+        onTriggered: music.player.positionChanged()
+    }
+
+    // cava: one line of "n;n;n;...;" (0-100) per frame.
+    Process {
+        running: music.open
+        command: ["cava", "-p", Quickshell.shellDir + "/cava.conf"]
+        stdout: SplitParser {
+            onRead: line => music.bars = line.split(";").filter(v => v !== "").map(Number)
+        }
+        onRunningChanged: if (!running) music.bars = []
+    }
+
+    PanelWindow {
+        id: win
+        visible: music.open || slide.running
+        color: "transparent"
+        anchors.top: true
+        margins.top: 8
+        implicitWidth: 560
+        implicitHeight: 250
+        exclusionMode: ExclusionMode.Normal   // sits below Waybar
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: "rice-music"
+        WlrLayershell.keyboardFocus: music.open ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+
+        Rectangle {
+            id: card
+            width: parent.width
+            height: parent.height
+            y: music.open ? 0 : -height - 20
+            Behavior on y { NumberAnimation { id: slide; duration: 220; easing.type: Easing.OutCubic } }
+
+            color: Qt.alpha(Theme.bg, Math.max(Theme.opacity, 0.85))
+            radius: Theme.rounding
+            border.width: 2
+            border.color: Theme.accent
+            focus: music.open
+            Keys.onEscapePressed: music.open = false
+
+            // Visualizer behind everything, along the bottom.
+            Row {
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottomMargin: 6
+                spacing: 3
+                Repeater {
+                    model: music.bars.length
+                    Rectangle {
+                        required property int index
+                        readonly property real v: (music.bars[index] ?? 0) / 100
+                        width: (card.width - 24) / Math.max(music.bars.length, 1) - 3
+                        height: Math.max(2, v * 90)
+                        anchors.bottom: parent.bottom
+                        radius: 1
+                        color: v > 0.8 ? Theme.highlight : Theme.accent
+                        opacity: 0.35 + 0.5 * v
+                    }
+                }
+            }
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.margins: 18
+                spacing: 18
+
+                // Cover art
+                Rectangle {
+                    Layout.preferredWidth: 150
+                    Layout.preferredHeight: 150
+                    Layout.alignment: Qt.AlignTop
+                    color: Theme.surface
+                    border.width: 1
+                    border.color: Theme.accent2
+                    Image {
+                        anchors.fill: parent
+                        anchors.margins: 1
+                        source: music.player?.trackArtUrl ?? ""
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignTop
+                    spacing: 6
+
+                    Text {
+                        text: "[ NOW PLAYING ]"
+                        color: Theme.accent
+                        font.family: Theme.fontLabel
+                        font.pixelSize: 14
+                        font.weight: Font.Black
+                        font.letterSpacing: 1
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: music.player ? (music.player.trackTitle || "Unknown title") : "Nothing playing"
+                        color: Theme.highlight
+                        font.family: Theme.fontTitle
+                        font.pixelSize: 22
+                        font.bold: true
+                        elide: Text.ElideRight
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        visible: music.player !== null
+                        text: (music.player?.trackArtist ?? "") + (music.player?.trackAlbum ? "  ·  " + music.player.trackAlbum : "")
+                        color: Theme.text
+                        font.family: Theme.fontMono
+                        font.pixelSize: 14
+                        elide: Text.ElideRight
+                    }
+
+                    // Seek bar: click or drag to jump.
+                    Item {
+                        Layout.fillWidth: true
+                        Layout.topMargin: 8
+                        Layout.preferredHeight: 14
+                        visible: music.player !== null && music.player.lengthSupported
+                        Rectangle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: parent.width; height: 4; radius: 2
+                            color: Theme.raised
+                            Rectangle {
+                                width: parent.width * Math.min(1, (music.player?.position ?? 0) / Math.max(music.player?.length ?? 1, 1))
+                                height: parent.height; radius: 2
+                                color: Theme.accent
+                            }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            enabled: music.player?.canSeek ?? false
+                            cursorShape: Qt.PointingHandCursor
+                            function seek(x) { music.player.position = Math.max(0, Math.min(1, x / width)) * music.player.length }
+                            onPressed: e => seek(e.x)
+                            onPositionChanged: e => { if (pressed) seek(e.x) }
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        visible: music.player !== null && music.player.lengthSupported
+                        Text { text: music.time(music.player?.position); color: Theme.text; font.family: Theme.fontMono; font.pixelSize: 12 }
+                        Item { Layout.fillWidth: true }
+                        Text { text: music.time(music.player?.length); color: Theme.text; font.family: Theme.fontMono; font.pixelSize: 12 }
+                    }
+
+                    // Controls
+                    Row {
+                        Layout.alignment: Qt.AlignHCenter
+                        spacing: 28
+                        Repeater {
+                            model: [
+                                { glyph: "⏮", act: () => music.player.previous(), on: () => music.player?.canGoPrevious },
+                                { glyph: music.player?.isPlaying ? "⏸" : "▶", act: () => music.player.togglePlaying(), on: () => music.player?.canTogglePlaying },
+                                { glyph: "⏭", act: () => music.player.next(), on: () => music.player?.canGoNext }
+                            ]
+                            Text {
+                                required property var modelData
+                                text: modelData.glyph
+                                color: area.containsMouse ? Theme.highlight : Theme.accent
+                                opacity: modelData.on() ? 1 : 0.35
+                                font.pixelSize: 26
+                                MouseArea {
+                                    id: area
+                                    anchors.fill: parent
+                                    anchors.margins: -6
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: if (parent.modelData.on()) parent.modelData.act()
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Faint CRT scanlines for themes that use them.
+            Canvas {
+                anchors.fill: parent
+                visible: Theme.crt
+                opacity: 0.08
+                onPaint: {
+                    const ctx = getContext("2d")
+                    ctx.fillStyle = "#000000"
+                    for (let y = 0; y < height; y += 3) ctx.fillRect(0, y, width, 1)
+                }
+            }
+        }
+    }
+}
