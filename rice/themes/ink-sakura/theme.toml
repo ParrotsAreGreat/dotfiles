@@ -54,9 +54,9 @@ glow               = 7
 default = "~/Pictures/teto-guitar.jpg"  # what Hyprland showed before rice
 
 [fetch]
-logo  = "~/.config/fastfetch/griffin.txt"  # gold braille griffin
+logo  = "sakura.txt"  # cherry blossom; the gold griffin is "~/.config/fastfetch/griffin.txt" with color "#d4a45e"
 type  = "file"
-color = "#d4a45e"
+color = "#e8a9a5"
 
 [bar]
 logo       = "✿"
