@@ -1,7 +1,8 @@
 // Music pop-down: Super+P drops it from the top of the screen you're on.
 // Shows the current player (Spotify first) through MPRIS: cover, title,
 // artist, a seek bar, controls, and a cava visualizer in the theme's colours.
-// A vertical volume bar sits on the right (drag it, or scroll anywhere).
+// A vertical volume bar on the right sets the player's own volume (drag it,
+// or scroll anywhere); system volume isn't touched.
 // Esc or Super+P again closes it. cava only runs while it's open.
 import QtQuick
 import QtQuick.Layouts
@@ -10,7 +11,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Services.Mpris
-import Quickshell.Services.Pipewire
 
 Scope {
     id: music
@@ -49,16 +49,21 @@ Scope {
         return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")
     }
 
-    // ---- volume of the default output (speakers/headphones as set in PipeWire)
-    readonly property var sink: Pipewire.defaultAudioSink
-    // PipeWire only fills in volume/mute for nodes something is tracking.
-    PwObjectTracker { objects: music.sink ? [music.sink] : [] }
+    // ---- volume of the PLAYER only (Spotify's own slider, through MPRIS),
+    // so system volume and other apps stay as they are.
+    readonly property bool hasVolume: player !== null && player.volumeSupported
+    readonly property real volume: player?.volume ?? 0
+    property real unmutedVolume: 0.5
+    readonly property bool muted: hasVolume && volume === 0
 
     function setVolume(v) {
-        if (sink && sink.audio) { sink.audio.muted = false; sink.audio.volume = Math.max(0, Math.min(1, v)) }
+        if (hasVolume) player.volume = Math.max(0, Math.min(1, v))
     }
-    readonly property real volume: sink?.audio?.volume ?? 0
-    readonly property bool muted: sink?.audio?.muted ?? false
+    function toggleMute() {
+        if (!hasVolume) return
+        if (muted) setVolume(unmutedVolume > 0 ? unmutedVolume : 0.5)
+        else { unmutedVolume = volume; setVolume(0) }
+    }
 
     // MPRIS doesn't push the position, so ask for it while playing.
     Timer {
@@ -199,12 +204,12 @@ Scope {
                     }
                 }
 
-                // Vertical volume: drag/click the bar, click the number to mute.
+                // Vertical volume (player only): drag/click the bar, click the number to mute.
                 ColumnLayout {
                     Layout.fillHeight: true
                     Layout.preferredWidth: 36
                     spacing: 6
-                    visible: music.sink !== null
+                    visible: music.hasVolume
 
                     Item {
                         Layout.fillHeight: true
@@ -240,7 +245,7 @@ Scope {
                             anchors.fill: parent
                             anchors.margins: -4
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: if (music.sink?.audio) music.sink.audio.muted = !music.sink.audio.muted
+                            onClicked: music.toggleMute()
                         }
                     }
                 }
