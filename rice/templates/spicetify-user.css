@@ -2,7 +2,7 @@
 /* Extra touches on top of color.ini. Spicetify turns each color.ini key into --spice-<key>. */
 
 ::selection {
-  background: var(--spice-button);
+  background: {{palette.accent}};
   color: var(--spice-text);
 }
 

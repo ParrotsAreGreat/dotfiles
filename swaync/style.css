@@ -7,7 +7,7 @@
 
 .notification {
     background: alpha(@base, 0.92);
-    border: 1px solid @crimson;
+    border: 1px solid @label;
     border-radius: 12px;
     padding: 6px;
     margin: 6px;

@@ -108,7 +108,7 @@ Scope {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: Qt.formatDateTime(clock.date, "HH:mm")
-                    color: Theme.accent
+                    color: Theme.label
                     font.family: Theme.fontLabel
                     font.pixelSize: 120
                     font.weight: Font.Black
@@ -124,7 +124,7 @@ Scope {
                 Item { width: 1; height: 30 }
                 Text {
                     text: "[ LOCKED · " + lockScope.user.toUpperCase() + " ]"
-                    color: Theme.accent
+                    color: Theme.label
                     font.family: Theme.fontLabel
                     font.pixelSize: 18
                     font.weight: Font.Black
@@ -136,7 +136,7 @@ Scope {
                     radius: 4
                     color: Qt.alpha(Theme.surface, 0.85)
                     border.width: 2
-                    border.color: lockScope.failed ? Theme.error : Theme.accent
+                    border.color: lockScope.failed ? Theme.error : Theme.label
 
                     TextInput {
                         id: field

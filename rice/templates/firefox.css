@@ -12,6 +12,7 @@
   --rice-muted: {{palette.muted}};
   --rice-info: {{palette.info}};
   --rice-error: {{palette.error}};
+  --rice-hover: {{palette.hover}};
   --rice-accent-rgb: {{palette.accent|rgb}};
   --rice-bg-rgb: {{palette.bg|rgb}};
   --rice-opacity: {{style.app_opacity}};   /* [style] app_opacity */

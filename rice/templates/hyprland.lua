@@ -2,7 +2,7 @@
 -- hyprland.lua reads these values; if this file is missing it uses its own defaults.
 return {
     -- Solid accent, the same red as the Quickshell panels' outline.
-    active_border   = "rgba({{palette.accent|nohash}}ff)",
+    active_border   = "rgba({{palette.label|nohash}}ff)",
     inactive_border = "rgba({{palette.raised|nohash}}aa)",
     shadow_color    = "rgba({{palette.bg|nohash}}ee)",
     blur            = {{style.blur}},

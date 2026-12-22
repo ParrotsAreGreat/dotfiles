@@ -41,7 +41,7 @@ ShellRoot {
     }
     readonly property color bg: theme.palette.bg ?? "#050101"
     readonly property color surface: theme.palette.surface ?? "#1a0909"
-    readonly property color accent: theme.palette.accent ?? "#d42a2a"
+    readonly property color accent: theme.palette.label ?? theme.palette.accent ?? "#d42a2a"
     readonly property color accent2: theme.palette.accent2 ?? "#8a1f1f"
     readonly property color highlight: theme.palette.highlight ?? "#f0c8c8"
     readonly property color text: theme.palette.text ?? "#e6b8b8"
