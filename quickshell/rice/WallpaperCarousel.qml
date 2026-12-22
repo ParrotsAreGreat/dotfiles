@@ -19,20 +19,41 @@ FocusScope {
     Keys.onEscapePressed: cancelled()
     Keys.onReturnPressed: pickCurrent()
     Keys.onEnterPressed: pickCurrent()
-    Keys.onLeftPressed: list.decrementCurrentIndex()
-    Keys.onRightPressed: list.incrementCurrentIndex()
+    Keys.onLeftPressed: { userMoved = true; list.decrementCurrentIndex() }
+    Keys.onRightPressed: { userMoved = true; list.incrementCurrentIndex() }
 
     function activeIndex() {
         for (let i = 0; i < wallpapers.length; i++)
             if (wallpapers[i].active) return i
         return 0
     }
+    // Open on the wallpaper in use. The view only settles once the window has a
+    // size and the cards exist, and it can snap back to the first card while doing
+    // that, so keep nudging it for a moment until you move it yourself.
+    property bool userMoved: false
+    property int syncTries: 0
     function syncToActive() {
-        Qt.callLater(() => {
-            if (list.count === 0) return
-            list.currentIndex = activeIndex()
-            list.positionViewAtIndex(list.currentIndex, ListView.Center)
-        })
+        if (userMoved) return
+        syncTries = 0
+        syncTimer.restart()
+    }
+    Timer {
+        id: syncTimer
+        interval: 40
+        repeat: true
+        onTriggered: {
+            carousel.syncTries++
+            if (carousel.userMoved || carousel.syncTries > 15) { stop(); return }
+            if (list.count === 0 || list.width <= 0) return
+            const want = carousel.activeIndex()
+            if (list.currentIndex !== want) {
+                const d = list.highlightMoveDuration
+                list.highlightMoveDuration = 0
+                list.currentIndex = want
+                list.positionViewAtIndex(want, ListView.Center)
+                list.highlightMoveDuration = d
+            }
+        }
     }
 
     function pickCurrent() {
@@ -62,6 +83,7 @@ FocusScope {
         // after a model change, so wait a tick.
         onCountChanged: carousel.syncToActive()
         onModelChanged: carousel.syncToActive()
+        onWidthChanged: carousel.syncToActive()
         Component.onCompleted: carousel.syncToActive()
         spacing: -carousel.cardH * carousel.skew * 0.4
         highlightRangeMode: ListView.StrictlyEnforceRange
@@ -128,13 +150,13 @@ FocusScope {
                 anchors.fill: card
                 onClicked: {
                     if (cell.selected) carousel.pickCurrent()
-                    else list.currentIndex = cell.index
+                    else { carousel.userMoved = true; list.currentIndex = cell.index }
                 }
             }
         }
 
         WheelHandler {
-            onWheel: e => e.angleDelta.y < 0 ? list.incrementCurrentIndex() : list.decrementCurrentIndex()
+            onWheel: e => { carousel.userMoved = true; e.angleDelta.y < 0 ? list.incrementCurrentIndex() : list.decrementCurrentIndex() }
         }
     }
 
