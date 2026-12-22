@@ -78,6 +78,7 @@ ShellRoot {
     }
 
     SystemMonitor { id: monitor }
+    Glitch { id: glitchFx }
 
     IpcHandler {
         target: "rice"
@@ -88,6 +89,8 @@ ShellRoot {
         function sysmon(): void { monitor.toggle() }
         // `rice apply` calls this so open panels recolour right away.
         function reloadTheme(): void { Theme.reload() }
+        // Plays the switch glitch by hand, for testing.
+        function glitch(): void { glitchFx.play() }
     }
 
     PanelWindow {

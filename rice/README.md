@@ -59,6 +59,8 @@ Install or update the command: `cargo install --path ~/dotfiles/rice/engine`
 
 - **Super+I**: system monitor on the side screen (`SystemMonitor.qml`). Numbers come from
   `sakura-reactor`, which only runs while the panel is open. Open/closed is kept in `~/.local/state/rice/sysmon`.
+- **Switch glitch**: switching to a theme with `crt = true` plays a short CRT glitch (`Glitch.qml`).
+  Try it with `qs -c rice ipc call rice glitch`.
 
 Every Quickshell widget takes its colours and fonts from `Theme.qml` (`Theme.accent`, `Theme.fontMono`, ...),
 which reads `~/.local/state/rice/quickshell.json`. `rice apply` rewrites that file, so open widgets recolour
