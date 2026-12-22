@@ -18,12 +18,7 @@ ShellRoot {
     property string mode: ""          // "", "themes" or "wallpapers"
     property var themes: []           // from `rice list --json`
     property var wallpapers: []       // from `rice wallpaper --json`
-    readonly property var current: themes.find(t => t.current) ?? null
-
-    // Colours for the popup chrome come from the active theme.
-    function role(name, fallback) {
-        return current && current.palette ? current.palette[name] : fallback
-    }
+    // Colours for the popup chrome come from the active theme (Theme.qml).
 
     // The monitor that has focus right now, so the popup opens where you're looking.
     function focusedScreen() {
@@ -87,6 +82,8 @@ ShellRoot {
         function themes(): void { root.open("themes") }
         function wallpapers(): void { root.open("wallpapers") }
         function close(): void { root.close() }
+        // `rice apply` calls this so open panels recolour right away.
+        function reloadTheme(): void { Theme.reload() }
     }
 
     PanelWindow {
@@ -102,7 +99,7 @@ ShellRoot {
         // Dim the desktop; clicking outside the selector closes it.
         Rectangle {
             anchors.fill: parent
-            color: Qt.alpha(root.role("bg", "#000000"), 0.6)
+            color: Qt.alpha(Theme.bg, 0.6)
             MouseArea { anchors.fill: parent; onClicked: root.close() }
         }
 
@@ -126,8 +123,8 @@ ShellRoot {
             id: wallpaperCarousel
             WallpaperCarousel {
                 wallpapers: root.wallpapers
-                accent: root.role("accent", "#ffffff")
-                textColor: root.role("text", "#ffffff")
+                accent: Theme.accent
+                textColor: Theme.text
                 onPicked: name => root.applyWallpaper(name)
                 onCancelled: root.close()
             }

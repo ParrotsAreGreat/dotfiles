@@ -119,3 +119,13 @@ target   = "~/.local/state/rice/fastfetch.jsonc"
 needs    = "fastfetch"
 reload   = "true"   # read every time it runs
 mkdir    = true
+
+# Quickshell widgets read this file and recolour live (quickshell/rice/Theme.qml).
+# The IPC call is a backup for when the file watcher misses the atomic replace.
+[[app]]
+name     = "quickshell"
+template = "quickshell.json"
+target   = "~/.local/state/rice/quickshell.json"
+needs    = "qs"
+reload   = "qs -c rice ipc call rice reloadTheme >/dev/null 2>&1 || true"
+mkdir    = true
