@@ -35,7 +35,7 @@ ansi = [
 mono    = "DepartureMono Nerd Font"
 title   = "D-DIN Condensed"
 label   = "Doto"
-cjk     = "Noto Sans SC"
+cjk     = "Noto Sans CJK SC"  # from noto-fonts-cjk; use its Black weight for hanzi
 
 [cursor]
 theme = "catppuccin-mocha-red-cursors"  # until the Bibata Loji build exists (M7)
