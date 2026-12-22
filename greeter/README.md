@@ -46,7 +46,7 @@ From the login screen, or from a text login (Ctrl+Alt+F3) if it's broken:
     reboot
 
 Logs if something goes wrong: `journalctl -b -u greetd`, and Hyprland's own
-log under the greeter's home (`getent passwd greeter` shows where).
+log under `/var/lib/rice-greeter-home` (needs sudo to read).
 
 ## Keys
 

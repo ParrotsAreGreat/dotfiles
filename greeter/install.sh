@@ -28,7 +28,10 @@ if ! getent passwd greeter >/dev/null; then
     echo "There's no 'greeter' user. Reinstall greetd: sudo pacman -S greetd" >&2
     exit 1
 fi
-greeter_home="$(getent passwd greeter | cut -d: -f6)"
+# The greeter user's home is / on Arch, which Hyprland can't write to, so the
+# login screen gets its own folder (set as HOME in config.toml). Never touch
+# the real home: chowning / would be a disaster.
+greeter_home=/var/lib/rice-greeter-home
 
 echo ":: $lib (yours, readable by the greeter: theme, wallpaper, fonts, cursor)"
 sudo install -d -o "$me" -g "$me" -m 755 "$lib" "$lib/fonts" "$lib/icons"
@@ -44,8 +47,8 @@ else
     echo "   note: Bibata-Modern-Loji cursor not found, the greeter uses the default cursor"
 fi
 
-echo ":: greeter home $greeter_home (Hyprland keeps its logs there)"
-sudo install -d -o greeter -g greeter -m 755 "$greeter_home"
+echo ":: $greeter_home (the login screen's own HOME, for Hyprland and Quickshell)"
+sudo install -d -o greeter -g greeter -m 700 "$greeter_home"
 
 echo ":: $etc (Hyprland + Quickshell config for the login screen)"
 sudo install -d -m 755 "$etc"
