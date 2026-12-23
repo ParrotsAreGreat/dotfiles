@@ -124,19 +124,31 @@ Scope {
                     Stat { label: "GPU TEMP"; value: mon.temp(mon.s.gpu) }
                 }
 
-                Section {
-                    label: "NETWORK"
-                    lines: ["↓ " + mon.rate(mon.s.net_down), "↑ " + mon.rate(mon.s.net_up)]
-                }
-                Section {
-                    label: "COOLING"
-                    lines: (mon.s.fans ?? []).map(f => "> " + (mon.fanNames[f.label] ?? f.label) + ": " + f.rpm + " RPM")
-                           .concat(mon.s.gpu_stats && mon.s.gpu_stats.fan !== null
-                                   ? ["> GPU fan: " + (Math.round(mon.s.gpu_stats.fan) === 0 ? "idle" : Math.round(mon.s.gpu_stats.fan) + "%")] : [])
-                }
-                Section {
-                    label: "TOP"
-                    lines: (mon.s.top ?? []).map(p => "> " + p.name.padEnd(16).slice(0, 16) + " " + Math.round(p.cpu) + "%")
+                // Cooling on the left, network and the busiest programs beside it.
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
+                    Section {
+                        label: "COOLING"
+                        lines: (mon.s.fans ?? []).map(f => "> " + (mon.fanNames[f.label] ?? f.label) + ": " + f.rpm + " RPM")
+                               .concat(mon.s.gpu_stats && mon.s.gpu_stats.fan !== null
+                                       ? ["> GPU fan: " + (Math.round(mon.s.gpu_stats.fan) === 0 ? "idle" : Math.round(mon.s.gpu_stats.fan) + "%")] : [])
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1            // same width as Cooling
+                        Layout.alignment: Qt.AlignTop
+                        spacing: 14
+                        Section {
+                            label: "NETWORK"
+                            lines: ["↓ " + mon.rate(mon.s.net_down), "↑ " + mon.rate(mon.s.net_up)]
+                        }
+                        Section {
+                            label: "TOP"
+                            lines: (mon.s.top ?? []).map(p => "> " + p.name)
+                            values: (mon.s.top ?? []).map(p => Math.round(p.cpu) + "%")
+                        }
+                    }
                 }
 
                 Item { Layout.fillHeight: true; visible: !Theme.kanaRain }   // push everything up
@@ -232,14 +244,26 @@ Scope {
     }
 
     component Section: ColumnLayout {
+        id: section
         property string label
         property var lines: []
+        property var values: []         // optional, one per line, lined up on the right
         Layout.fillWidth: true
+        Layout.preferredWidth: 1        // two next to each other share the width equally
+        Layout.alignment: Qt.AlignTop
         spacing: 2
         Text { text: "[ " + label + " ]"; color: Theme.label; font.family: Theme.fontLabel; font.pixelSize: 15; font.weight: Font.Black; font.letterSpacing: 1 }
         Repeater {
             model: lines
-            Text { required property string modelData; text: modelData; color: Theme.text; font.family: Theme.fontMono; font.pixelSize: 13 }
+            RowLayout {
+                id: row
+                required property string modelData
+                required property int index
+                Layout.fillWidth: true
+                spacing: 6
+                Text { Layout.fillWidth: true; text: row.modelData; elide: Text.ElideRight; color: Theme.text; font.family: Theme.fontMono; font.pixelSize: 13 }
+                Text { visible: text !== ""; text: section.values[row.index] ?? ""; color: Theme.text; font.family: Theme.fontMono; font.pixelSize: 13 }
+            }
         }
     }
 }
