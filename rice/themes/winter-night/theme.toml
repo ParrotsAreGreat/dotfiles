@@ -18,7 +18,7 @@ ok        = "#8fdcc4"
 label     = "#8cc4f0"  # ice: borders, panel labels, bars, channel names
 signal    = "#c4485a"  # mention badges, hot temperatures
 active    = "#8cc4f0"  # current workspace
-on_active = "#0f1626"  # its kanji
+on_active = "#0f1626"  # its number
 hover     = "#4478b4"  # buttons under the mouse
 light     = "#1e6bff"  # RAM lights: ice blue, stronger because LEDs wash colours out
 
@@ -68,4 +68,4 @@ color = "#8cc4f0"
 [bar]
 logo       = "❅"
 logo_color = "#ffcf7a"
-workspaces = ["窓", "灯", "雪", "氷", "空", "息", "鈴", "駅", "星", "夜"]
+workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
