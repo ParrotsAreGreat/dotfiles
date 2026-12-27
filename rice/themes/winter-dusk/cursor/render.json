@@ -1,0 +1,36 @@
+{
+  "Bibata-Modern-Dusk": {
+    "dir": "svg/modern",
+    "out": "bitmaps/Bibata-Modern-Dusk",
+    "colors": [
+      {
+        "match": "#00FF00",
+        "replace": "#181A33"
+      },
+      {
+        "match": "#0000FF",
+        "replace": "#F5A9C6"
+      },
+      {
+        "match": "#FF0000",
+        "replace": "#181A33"
+      },
+      {
+        "match": "#F05024",
+        "replace": "#F5A9C6"
+      },
+      {
+        "match": "#FCB813",
+        "replace": "#8FB4FF"
+      },
+      {
+        "match": "#7EBA41",
+        "replace": "#F5A9C6"
+      },
+      {
+        "match": "#32A0DA",
+        "replace": "#8FB4FF"
+      }
+    ]
+  }
+}

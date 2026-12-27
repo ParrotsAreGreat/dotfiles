@@ -1,0 +1,36 @@
+{
+  "Bibata-Modern-Lantern": {
+    "dir": "svg/modern",
+    "out": "bitmaps/Bibata-Modern-Lantern",
+    "colors": [
+      {
+        "match": "#00FF00",
+        "replace": "#0F1626"
+      },
+      {
+        "match": "#0000FF",
+        "replace": "#8CC4F0"
+      },
+      {
+        "match": "#FF0000",
+        "replace": "#0F1626"
+      },
+      {
+        "match": "#F05024",
+        "replace": "#8CC4F0"
+      },
+      {
+        "match": "#FCB813",
+        "replace": "#FFCF7A"
+      },
+      {
+        "match": "#7EBA41",
+        "replace": "#8CC4F0"
+      },
+      {
+        "match": "#32A0DA",
+        "replace": "#FFCF7A"
+      }
+    ]
+  }
+}

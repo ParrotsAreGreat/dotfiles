@@ -1,0 +1,71 @@
+# Pink Dusk: snow at sunset. Indigo, soft pink clouds and light blue.
+name = "Pink Dusk"
+mode = "dark"
+
+[palette]
+bg        = "#181a33"  # dusk
+surface   = "#22254a"
+raised    = "#33375f"
+accent    = "#9c4878"  # deep pink: fill behind light text (buttons, selected rows)
+accent2   = "#8fb4ff"  # sky blue
+highlight = "#ffdbe8"  # pale cloud
+text      = "#efeafa"
+muted     = "#908fbd"
+info      = "#8fb4ff"  # links
+warn      = "#ffd29a"
+error     = "#ff8a9c"
+ok        = "#9fe0cc"
+label     = "#f5a9c6"  # pink cloud: borders, panel labels, bars, channel names
+signal    = "#c43d70"  # mention badges, hot temperatures
+active    = "#f5a9c6"  # current workspace
+on_active = "#181a33"  # its kanji
+hover     = "#b55a8c"  # buttons under the mouse
+light     = "#ff2f86"  # RAM lights: pink, stronger because LEDs wash colours out
+
+[terminal]
+foreground = "#efeafa"
+background = "#181a33"
+cursor     = "#f5a9c6"
+selection_fg = "#181a33"
+selection_bg = "#f5a9c6"
+url        = "#8fb4ff"
+ansi = [
+  "#33375f", "#ff8a9c", "#9fe0cc", "#ffd29a", "#8fb4ff", "#f5a9c6", "#9ad4f0", "#d3cfe8",
+  "#908fbd", "#ffa9b6", "#bdeedd", "#ffe2bd", "#b3ccff", "#ffc8dc", "#bde6f8", "#f8f5ff",
+]
+
+[fonts]
+mono    = "JetBrainsMono Nerd Font"
+title   = "JetBrainsMono Nerd Font"
+label   = "JetBrainsMono Nerd Font"
+cjk     = "Noto Sans CJK JP"
+
+[cursor]
+theme = "Bibata-Modern-Dusk"  # own build, recipe in cursor/
+size  = 24
+
+[icons]
+theme = "breeze-dark"  # blue folders; the Papirus folders are red on this PC
+
+[style]
+terminal_opacity   = 0.85
+app_opacity        = 0.85
+terminal_font_size = 11.0
+blur               = true
+rounding           = 16
+glow               = 5
+snow               = true   # falling snow at the bottom of the system panel
+channel_opacity    = 0.8
+
+[wallpaper]
+default = "cat-stairs.jpg"  # put it in themes/winter-dusk/wallpapers/
+
+[fetch]
+logo  = "cat.txt"
+type  = "file"
+color = "#f5a9c6"
+
+[bar]
+logo       = "❅"
+logo_color = "#8fb4ff"
+workspaces = ["窓", "本", "猫", "彩", "空", "声", "歌", "道", "雲", "夢"]

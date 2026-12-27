@@ -109,6 +109,9 @@ pub struct Style {
     /// Falling kana at the bottom of the system panel.
     #[serde(default)]
     pub kana_rain: bool,
+    /// Falling snow at the bottom of the system panel.
+    #[serde(default)]
+    pub snow: bool,
     /// Neon glow on text in Vesktop, in pixels. 0 = none.
     #[serde(default)]
     pub glow: u32,
@@ -277,6 +280,7 @@ impl Theme {
         v.insert("style.rounding".into(), st.rounding.to_string());
         v.insert("style.crt".into(), st.crt.to_string());
         v.insert("style.kana_rain".into(), st.kana_rain.to_string());
+        v.insert("style.snow".into(), st.snow.to_string());
         v.insert("style.glow".into(), st.glow.to_string());
         v.insert("style.channel_opacity".into(), st.channel_opacity.to_string());
         // fetch.logo is filled in by apply, which knows where the theme folder is.
