@@ -1,0 +1,71 @@
+# Lantern Night: a snowy evening. Navy, ice blue, and the warm yellow of a street lamp.
+name = "Lantern Night"
+mode = "dark"
+
+[palette]
+bg        = "#0f1626"  # night sky
+surface   = "#18223a"
+raised    = "#24324f"
+accent    = "#35649a"  # deep ice: fill behind light text (buttons, selected rows)
+accent2   = "#ffcf7a"  # lamp yellow
+highlight = "#d6ebff"  # fresh snow
+text      = "#e4ecf8"
+muted     = "#8093b5"
+info      = "#8fb0ff"  # links
+warn      = "#ffcf7a"  # lamp yellow
+error     = "#ff8b8b"
+ok        = "#8fdcc4"
+label     = "#8cc4f0"  # ice: borders, panel labels, bars, channel names
+signal    = "#c4485a"  # mention badges, hot temperatures
+active    = "#8cc4f0"  # current workspace
+on_active = "#0f1626"  # its kanji
+hover     = "#4478b4"  # buttons under the mouse
+light     = "#1e6bff"  # RAM lights: ice blue, stronger because LEDs wash colours out
+
+[terminal]
+foreground = "#e4ecf8"
+background = "#0f1626"
+cursor     = "#ffcf7a"
+selection_fg = "#0f1626"
+selection_bg = "#8cc4f0"
+url        = "#8fb0ff"
+ansi = [
+  "#24324f", "#f07f86", "#8fdcc4", "#ffcf7a", "#7ea6f5", "#c3a6f0", "#8cc4f0", "#c9d6ea",
+  "#8093b5", "#ff9ea0", "#aeecd8", "#ffe0a6", "#a5c2ff", "#d8c2fa", "#b4dcfa", "#f4f8ff",
+]
+
+[fonts]
+mono    = "JetBrainsMono Nerd Font"
+title   = "JetBrainsMono Nerd Font"
+label   = "JetBrainsMono Nerd Font"
+cjk     = "Noto Sans CJK JP"
+
+[cursor]
+theme = "Bibata-Modern-Lantern"  # own build, recipe in cursor/
+size  = 24
+
+[icons]
+theme = "breeze-dark"  # blue folders; the Papirus folders are red on this PC
+
+[style]
+terminal_opacity   = 0.85
+app_opacity        = 0.85
+terminal_font_size = 11.0
+blur               = true
+rounding           = 16
+glow               = 5
+snow               = true   # falling snow at the bottom of the system panel
+channel_opacity    = 0.8
+
+[wallpaper]
+default = "snow-train.jpg"  # put it in themes/winter-night/wallpapers/
+
+[fetch]
+logo  = "snowflake.txt"
+type  = "file"
+color = "#8cc4f0"
+
+[bar]
+logo       = "❅"
+logo_color = "#ffcf7a"
+workspaces = ["窓", "灯", "雪", "氷", "空", "息", "鈴", "駅", "星", "夜"]

@@ -151,7 +151,7 @@ Scope {
                     }
                 }
 
-                Item { Layout.fillHeight: true; visible: !Theme.kanaRain }   // push everything up
+                Item { Layout.fillHeight: true; visible: !Theme.kanaRain && !Theme.snow }   // push everything up
 
                 // Falling kana in the free space (ASCII theme).
                 KanaRain {
@@ -161,6 +161,16 @@ Scope {
                     headColor: Theme.highlight
                     trailColor: Theme.label
                     fontFamily: Theme.fontMono
+                }
+
+                // Falling snow in the free space (winter themes).
+                Snow {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    visible: Theme.snow
+                    nearColor: Theme.highlight
+                    farColor: Theme.label
+                    sparkColor: Theme.accent2
                 }
 
                 // The theme's emblem at the bottom (Loji: the Long March coat of arms).

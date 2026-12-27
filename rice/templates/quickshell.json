@@ -27,6 +27,7 @@
     "opacity": {{style.app_opacity}},
     "rounding": {{style.rounding}},
     "crt": {{style.crt}},
-    "kana_rain": {{style.kana_rain}}
+    "kana_rain": {{style.kana_rain}},
+    "snow": {{style.snow}}
   }
 }

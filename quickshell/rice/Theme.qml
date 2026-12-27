@@ -66,4 +66,6 @@ Singleton {
     readonly property bool crt: json.style.crt ?? false
     // Falling kana at the bottom of the system panel (ASCII).
     readonly property bool kanaRain: json.style.kana_rain ?? false
+    // Falling snow in the same place (the winter themes).
+    readonly property bool snow: json.style.snow ?? false
 }
