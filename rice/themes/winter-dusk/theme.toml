@@ -18,7 +18,7 @@ ok        = "#9fe0cc"
 label     = "#f5a9c6"  # pink cloud: borders, panel labels, bars, channel names
 signal    = "#c43d70"  # mention badges, hot temperatures
 active    = "#f5a9c6"  # current workspace
-on_active = "#181a33"  # its kanji
+on_active = "#181a33"  # its number
 hover     = "#b55a8c"  # buttons under the mouse
 light     = "#ff2f86"  # RAM lights: pink, stronger because LEDs wash colours out
 
@@ -68,4 +68,4 @@ color = "#f5a9c6"
 [bar]
 logo       = "❅"
 logo_color = "#8fb4ff"
-workspaces = ["窓", "本", "猫", "彩", "空", "声", "歌", "道", "雲", "夢"]
+workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
